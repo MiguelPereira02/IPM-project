@@ -1,3 +1,18 @@
+/* ================================================== */
+/* Variables     
+/* ================================================== */
+
+:root {
+  --greenone: #537d5d;
+  --greentwo: #73946b;
+  --greenthree: #9ebc8a;
+  --sageone: #d2d0a0;
+}
+
+/* ================================================== */
+/* Global     
+/* ================================================== */
+
 html,
 body {
   height: 100%;
@@ -9,44 +24,101 @@ body {
 body {
   display: flex;
   flex-direction: column;
-  color: white;
   justify-content: center;
+  align-items: center;
 }
+
+button {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background-color: #f0f0f0;
+  color: #333333;
+}
+
+.btn-min-add {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+.btn-min-edit {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+/* list */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.list .controllers {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: end;
+  padding-right: 20px;
+}
+
+.list .list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  /* flex: 1; */
+}
+
+/* ================================================== */
+/* App
+/* ================================================== */
 
 .content {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background-color: rgb(255, 255, 255);
-  gap: 10px;
 }
 
 .smartphone {
-  width: 360px; /* Typical smartphone width */
-  height: 640px; /* Typical smartphone height */
-  margin: 0 auto; /* Center horizontally */
-  border: 1px solid #ccc; /* Optional: Add a border for visualization */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Add a shadow for better appearance */
-  overflow: hidden; /* Prevent content overflow */
+  width: 360px;
+  height: 640px;
+  display: flex;
+  flex-direction: column;
+
+  border-color: #000000;
+  border-style: solid;
 }
 
 .navegation {
-  background-color: rgb(32, 32, 32);
+  background-color: var(--greenthree);
   flex: 0.13;
 }
 
 /* TODO: Se calhar fica melhor colocar margin top e margin bottom */
 .main {
-  background-color: rgb(255, 255, 255);
+  display: flex;
+  flex-direction: column;
   flex: 1;
-  margin: 10px;
+  overflow: hidden;
+  background-color: var(--greentwo);
 }
 
 /* Footer */
 
 .footer {
-  border: 1px solid black;
-  background-color: rgb(32, 32, 32);
+  background-color: var(--greenone);
   flex: 0.10;
 }
 
@@ -60,8 +132,10 @@ body {
 .footer .actions #btnHome {
   background-color: rgb(255, 255, 255);
   width: 70px;
+  height: 70px;
   font-weight: bold;
   font-size: 150%;
+  border-radius: 50%;
 }
 
 /* ================================================== */
@@ -80,6 +154,7 @@ body {
   background-color: rgb(255, 255, 255);
 }
 
+/* TODO: Isto não deveria de estar assim */
 .park button {
   height: 100%;
   width: 100%;
@@ -162,24 +237,24 @@ body {
 .reports-container .bottom {
   width: 100%;
   display: flex;
-  justify-content: center; 
+  justify-content: center;
 }
 
 .reports-container .bottom table {
-  width: 100%; 
+  width: 100%;
   border-collapse: collapse;
-  margin: auto; 
+  margin: auto;
   border-color: black;
 }
 
 .reports-container .bottom table thead {
-  background-color: #ffffff; 
+  background-color: #ffffff;
   color: rgb(0, 0, 0);
 }
 
 .reports-container .bottom table tbody {
-  background-color: #ffffff; 
-  color:black;
+  background-color: #ffffff;
+  color: black;
 }
 
 .reports-container .bottom table th,
@@ -219,13 +294,13 @@ body {
   align-items: center;
   justify-content: space-between;
   background-color: rgb(0, 0, 0);
-  padding: 10px; 
-  gap: 10px; 
+  padding: 10px;
+  gap: 10px;
 }
 
 .watering h4 {
-  margin: 0; 
-  flex: 1; 
+  margin: 0;
+  flex: 1;
 }
 
 .watering .btn-add {
@@ -234,7 +309,7 @@ body {
   border: none;
   padding: 5px 10px;
   cursor: pointer;
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
 .watering .btn-remove {
@@ -243,13 +318,13 @@ body {
   border: none;
   padding: 5px 10px;
   cursor: pointer;
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
 .watering-list {
   display: flex;
   flex-direction: column;
-  gap: 10px; 
+  gap: 10px;
 }
 
 .btn-add {
@@ -267,11 +342,11 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5); 
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
- 
+
 }
 
 .modal-content {
@@ -302,7 +377,7 @@ body {
   color: rgb(0, 0, 0);
 }
 
-#cancel{
+#cancel {
   background-color: rgb(255, 0, 0);
   color: white;
 }
