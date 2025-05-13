@@ -1,0 +1,47 @@
+<div class = watering_system-container>
+  <div class="top">
+    <h1>Regas Programadas</h1>
+  </div>
+
+  <div class="mid">
+   <button class="btn-remove">Programar Nova Rega +</button>
+  </div>
+
+  <div id="popup" class="modal hidden">
+  <div class="modal-content">
+    <h3>Programar Nova Rega</h3>
+    <label for="watering-name">Nome da Rega:</label>
+    <input type="text" id="watering-name" />
+
+    <label for="watering-date">Data da Rega:</label>
+    <input type="date" id="watering-date" />
+
+    <label for="watering-ai">Gestão por IA</label>
+    <input type="checkbox" id="watering-ai" />
+      
+    <label for="watering-start">Hora de Início:</label>
+    <input type="time" id="watering-start" />
+
+    <label for="watering-end">Hora de Fim:</label>
+    <input type="time" id="watering-end" />
+
+    <label for="watering-max">Máx. de Água (L):</label>
+    <input type="number" id="watering-max" min="0" step="0.1" />
+
+    <label for="watering-days">Repetir:</label>
+    <select id="watering-days" multiple>
+      <option value="segunda">Segunda-feira</option>
+      <option value="terca">Terça-feira</option> 
+      <option value="quarta">Quarta-feira</option>
+      <option value="quinta">Quinta-feira</option>
+      <option value="sexta">Sexta-feira</option>
+      <option value="sabado">Sábado</option>
+      <option value="domingo">Domingo</option>
+    </select>
+
+    <div class="modal-buttons">
+      <button id="cancel">Cancelar</button>
+      <button id="confirm">Confirmar</button>
+    </div>
+  </div>
+</div>
