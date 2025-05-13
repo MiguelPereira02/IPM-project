@@ -1,0 +1,197 @@
+window.onload = (event) => {
+  loadContentIntoDiv('home/home.html', '.main')
+
+  document.getElementById('btnHome').addEventListener('click', (e) => {
+    loadContentIntoDiv('home/home.html', '.main');
+  })
+
+  // Adicionar eventos aos botões para mudar de conteúdo
+  document.querySelector('.main').addEventListener('click', (e) => {
+    if (e.target.tagName === 'BUTTON' && e.target.dataset.url) {
+      // Chamar loadContentIntoDiv com o URL no atributo url
+      loadContentIntoDiv(e.target.dataset.url, '.main')
+    }
+  })
+}
+
+function loadContentIntoDiv(url, targetSelector) {
+  // fetch retorna um ficheiro (neste caso estamos a usar localmente)
+  fetch(url)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+
+      return response.text()
+    })
+    .then(html => {
+      // Se tudo estiver bem, encontrar o target com class=targetSelector
+      const targetDiv = document.querySelector(targetSelector)
+
+      // Se tudo estiver bem, substituir o conteúdo do div com class=targetSelector pelo html
+      if (targetDiv) {
+        targetDiv.innerHTML = html
+      }
+
+
+      switch (url) {
+        case "features/watering.html":
+          watering()
+          break
+        case "features/humidity.html":
+          humidity()
+          break
+        case "features/reports.html":
+          reports()
+          break
+      }
+    })
+    .catch(error => {
+      console.error('Error loading content:', error)
+    })
+}
+
+//--------------------------------
+// Watering
+//---------------------------------
+
+function watering() {
+  document.querySelectorAll('.btn-remove').forEach(button => {
+    button.addEventListener('click', function () {
+      this.parentElement.parentElement.remove();
+    });
+  });
+
+  const modal = document.getElementById('popup');
+  const confirmButton = document.getElementById('confirm');
+  const cancelButton = document.getElementById('cancel');
+  const inputField = document.getElementById('watering-name');
+
+  document.querySelector('.btn-add').addEventListener('click', function () {
+    modal.classList.remove('hidden');
+  });
+
+  confirmButton.addEventListener('click', function () {
+    const regadorNome = inputField.value.trim();
+    if (regadorNome) {
+      const novoRegador = document.createElement('div');
+      novoRegador.className = 'watering';
+      novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`;
+      novoRegador.querySelector('button').addEventListener('click', function () {
+        this.parentElement.remove();
+      });
+      document.querySelector('.watering-list').appendChild(novoRegador);
+    }
+    inputField.value = '';
+    modal.classList.add('hidden');
+  });
+
+  cancelButton.addEventListener('click', function () {
+    inputField.value = '';
+    modal.classList.add('hidden');
+  });
+}
+
+//--------------------------------
+// Humidity
+//---------------------------------
+
+function humidity() {
+  google.charts.load('current', { packages: ['corechart'] });
+  google.charts.setOnLoadCallback(drawChart);
+
+  document.getElementById('btn-search').addEventListener('click', () => {
+    event.preventDefault()
+
+    const fromDate = document.getElementById('fromDate').value;
+    const toDate = document.getElementById('toDate').value;
+
+    const data = google.visualization.arrayToDataTable([
+      ['Dia', 'M^2'],
+      ['27', 15],
+      ['28', 18],
+      ['29', 20],
+      ['30', 22]
+    ]);
+
+    const options = {
+      title: 'Hynudade - Abril',
+      hAxis: { title: 'Dia' },
+      vAxis: { title: 'Humidade m^2' },
+      legend: 'none'
+    };
+
+    const chart = new google.visualization.LineChart(document.getElementById('myChart'));
+    chart.draw(data, options);
+  });
+}
+
+function drawChart() {
+  const data = google.visualization.arrayToDataTable([
+    ['Dia', 'M^2'],
+    ['1', 11],
+    ['2', 13],
+    ['3', 9],
+    ['4', 12],
+    ['5', 20],
+    ['6', 18],
+    ['7', 16],
+    ['8', 17],
+    ['9', 19],
+    ['10', 21],
+    ['11', 14],
+    ['12', 16],
+    ['13', 15],
+    ['14', 17],
+    ['15', 13]
+  ]);
+
+  const options = {
+    title: 'Humidade - Abril',
+    hAxis: { title: 'Dia' },
+    vAxis: { title: 'Humidade m^2' },
+    legend: 'none'
+  };
+
+  const chart = new google.visualization.LineChart(document.getElementById('myChart'));
+  chart.draw(data, options);
+}
+
+//--------------------------------
+// Reports
+//---------------------------------
+
+function reports() {
+  const searchBtn = document.getElementById('search-btn');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', function (event) {
+      event.preventDefault(); // Previne o envio do formulário
+
+      const fromDate = document.getElementById('fromDate').value;
+      const toDate = document.getElementById('toDate').value;
+      const fixedDate = new Date('2025-05-03'); // Data fixa que não muda
+
+      if (!fromDate || !toDate) {
+        return;
+      }
+
+      const from = new Date(fromDate);
+      const to = new Date(toDate);
+
+      // Verifica se a data fixa está dentro do intervalo
+      if (fixedDate <= from || fixedDate >= to) {
+        return;
+      }
+
+      const tbody = document.querySelector('.reports-container tbody');
+      if (tbody) {
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+          <th>03/05/2025</th>
+          <th>Ver Detalhes</th>
+        `;
+        tbody.appendChild(newRow);
+      }
+    });
+  }
+}

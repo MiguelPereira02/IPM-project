@@ -1,0 +1,386 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  color: white;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: rgb(255, 255, 255);
+  gap: 10px;
+}
+
+.smartphone {
+  width: 360px; /* Typical smartphone width */
+  height: 640px; /* Typical smartphone height */
+  margin: 0 auto; /* Center horizontally */
+  border: 1px solid #ccc; /* Optional: Add a border for visualization */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Optional: Add a shadow for better appearance */
+  overflow: hidden; /* Prevent content overflow */
+}
+
+.navegation {
+  background-color: rgb(32, 32, 32);
+  flex: 0.13;
+}
+
+/* TODO: Se calhar fica melhor colocar margin top e margin bottom */
+.main {
+  background-color: rgb(255, 255, 255);
+  flex: 1;
+  margin: 10px;
+}
+
+/* Footer */
+
+.footer {
+  border: 1px solid black;
+  background-color: rgb(32, 32, 32);
+  flex: 0.10;
+}
+
+.footer .actions {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  height: 100%;
+}
+
+.footer .actions #btnHome {
+  background-color: rgb(255, 255, 255);
+  width: 70px;
+  font-weight: bold;
+  font-size: 150%;
+}
+
+/* ================================================== */
+/* Home     
+/* ================================================== */
+
+.park-list {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(255, 255, 255);
+  gap: 10px;
+}
+
+.park {
+  height: 100px;
+  background-color: rgb(255, 255, 255);
+}
+
+.park button {
+  height: 100%;
+  width: 100%;
+  font-size: 200%;
+  font-weight: bold;
+}
+
+/* ================================================== */
+/* Park
+/* ================================================== */
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(255, 255, 255);
+  gap: 10px;
+}
+
+.feature {
+  height: 100px;
+  background-color: rgb(255, 255, 255);
+}
+
+.feature button {
+  height: 100%;
+  width: 100%;
+  font-size: 200%;
+  font-weight: bold;
+}
+
+/* ================================================== */
+/* Reports
+/* ================================================== */
+
+.reports-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Top */
+
+.reports-container .top {
+  flex: 0.5;
+}
+
+.reports-container .top form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reports-container .top form label {
+  color: black;
+  font-weight: bold;
+  font-size: 150%;
+}
+
+.reports-container .top form input {
+  height: 50px;
+}
+
+.reports-container .top form button {
+  height: 50px;
+  font-size: 150%;
+  font-weight: bold;
+}
+
+/* mid */
+.reports-container .mid {
+  flex: 0.001;
+}
+
+.reports-container .mid h1 {
+  color: black;
+}
+
+/* Bottom */
+
+.reports-container .bottom {
+  width: 100%;
+  display: flex;
+  justify-content: center; 
+}
+
+.reports-container .bottom table {
+  width: 100%; 
+  border-collapse: collapse;
+  margin: auto; 
+  border-color: black;
+}
+
+.reports-container .bottom table thead {
+  background-color: #ffffff; 
+  color: rgb(0, 0, 0);
+}
+
+.reports-container .bottom table tbody {
+  background-color: #ffffff; 
+  color:black;
+}
+
+.reports-container .bottom table th,
+.reports-container .bottom table td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+}
+
+/* ================================================== */
+/* Functionalities
+/* ================================================== */
+
+.functionality-list {
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(255, 255, 255);
+  gap: 10px;
+}
+
+.functionality {
+  height: 100px;
+  background-color: rgb(255, 255, 255);
+}
+
+.functionality button {
+  height: 100%;
+  width: 100%;
+}
+
+/* ================================================== */
+/* Watering
+/* ================================================== */
+
+.watering {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(0, 0, 0);
+  padding: 10px; 
+  gap: 10px; 
+}
+
+.watering h4 {
+  margin: 0; 
+  flex: 1; 
+}
+
+.watering .btn-add {
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  flex-shrink: 0; 
+}
+
+.watering .btn-remove {
+  background-color: rgb(255, 0, 0);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  flex-shrink: 0; 
+}
+
+.watering-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+}
+
+.btn-add {
+  margin-top: auto;
+  align-self: center;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+ 
+}
+
+.modal-content {
+  background: black;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-buttons button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+#confirm {
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+}
+
+#cancel{
+  background-color: rgb(255, 0, 0);
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ================================================== */
+/* Humidity
+/* ================================================== */
+
+.humidity-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Top */
+
+.humidity-container .top {
+  flex: 0.5;
+}
+
+.humidity-container .top form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.humidity-container .top form label {
+  color: black;
+  font-weight: bold;
+  font-size: 150%;
+}
+
+.humidity-container .top form input {
+  height: 50px;
+}
+
+.humidity-container .top form button {
+  height: 50px;
+  font-size: 150%;
+  font-weight: bold;
+}
+
+/* Bottom */
+
+.humidity-container .bottom {
+  flex: 1;
+}
+
+.humidity-container .bottom table {
+  width: 100%;
+  border-color: black;
+}
+
+.humidity-container .bottom table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.humidity-container .bottom table th {
+  background-color: #ffffff;
+  color: white;
+}
+
+.humidity-container .bottom table tr:nth-child(even) {
+  background-color: #a7c4a0;
+}
+
+.humidity-container .bottom table tr:nth-child(odd) {
+  background-color: #7a9d6f;
+}
+
+.humidity-container .bottom table th,
+.humidity-container .bottom table td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: center;
+}
