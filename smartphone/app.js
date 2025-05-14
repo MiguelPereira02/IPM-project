@@ -3,10 +3,12 @@ let currentPage = null
 window.onload = (event) => {
   loadContentIntoDiv('home/home.html', '.main')
   localStorage.removeItem('history')
+  currentPage = null;
 
   document.getElementById('btn-home').addEventListener('click', (e) => {
     loadContentIntoDiv('home/home.html', '.main')
     localStorage.removeItem('history')
+    currentPage = null
   })
 
   document.getElementById("nav-back").addEventListener('click', (e) => {
@@ -33,7 +35,7 @@ window.onload = (event) => {
   //loadContentIntoDiv('features/reports.html', '.main')
 }
 
-function loadContentIntoDiv(url, targetSelector) {
+function loadContentIntoDiv(url, targetSelector, update) {
   // fetch retorna um ficheiro (neste caso estamos a usar localmente)
   fetch(url)
     .then(response => {
@@ -54,15 +56,17 @@ function loadContentIntoDiv(url, targetSelector) {
         <div id="popup" class="modal hidden"></div>
         `
       }
+      
+      if (!update === true) {
+        if (currentPage != null) {
+          const history = localStorage.getItem('history')
+          const historyArray = history ? history.split(',') : []
+          historyArray.push(currentPage)
+          localStorage.setItem('history', historyArray.join(','))
+        } 
 
-      if (currentPage != null) {
-        const history = localStorage.getItem('history')
-        const historyArray = history ? history.split(',') : []
-        historyArray.push(currentPage)
-        localStorage.setItem('history', historyArray.join(','))
-      } 
-
-      currentPage = url
+        currentPage = url
+      }
 
       if (url == "home/home.html") {
         document.getElementById('nav-back').classList.add('hidden')
@@ -74,6 +78,9 @@ function loadContentIntoDiv(url, targetSelector) {
         case "home/home.html":
           home()
           changeNavegation("Parques")
+          break
+        case "home/editpark.html":
+          editPark()
           break
         case "home/addpark.html":
           addPark()
@@ -142,6 +149,10 @@ function getContent(url) {
 //---------------------------------
 
 function features() {
+  document.getElementById('edtPark').addEventListener('click', (event) => {
+    loadContentIntoDiv('home/editpark.html', '.main', true)
+  })
+
   document.getElementById('remPark').addEventListener('click', (event) => {
     let modal = document.getElementById('popup')
     const overlay = document.getElementById('overlay')
@@ -212,6 +223,48 @@ function home() {
       })
     })
   }
+}
+
+//--------------------------------
+// Edit Park
+//---------------------------------
+
+function editPark() {
+  document.getElementById('btn-ccl').addEventListener('click', (event) => {
+    event.preventDefault()
+
+    loadContentIntoDiv('park/features.html', '.main')
+  })
+
+  document.getElementById('btn-add').addEventListener('click', (event) => {
+    event.preventDefault()
+
+    const parkName = document.getElementById('park-name').value.trim()
+    const parkAltitude = document.getElementById('park-latitude').value.trim()
+    const parkLongitude = document.getElementById('park-longitude').value.trim()
+
+    if (parkName && parkAltitude && parkLongitude) {
+      let parks = JSON.parse(localStorage.getItem('parks')) || [];
+      let selectedPark = localStorage.getItem('selectedPark');
+
+      parks = parks.map(park => {
+        if (park.name === selectedPark) {
+          return {
+            name: parkName,
+            latitude: parkAltitude,
+            longitude: parkLongitude
+          };
+        }
+        return park;
+      });
+
+      localStorage.setItem('parks', JSON.stringify(parks));
+      localStorage.setItem('selectedPark', parkName);
+
+      loadContentIntoDiv('park/features.html', '.main', true)
+      changeNavegation("Parque: " + parkName)
+    }
+  })
 }
 
 //--------------------------------
