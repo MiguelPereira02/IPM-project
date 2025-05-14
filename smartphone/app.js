@@ -56,18 +56,12 @@ function loadContentIntoDiv(url, targetSelector) {
 //---------------------------------
 
 function watering() {
-  document.querySelectorAll('.btn-remove').forEach(button => {
-    button.addEventListener('click', function () {
-      this.parentElement.parentElement.remove();
-    });
-  });
-
   const modal = document.getElementById('popup');
   const confirmButton = document.getElementById('confirm');
   const cancelButton = document.getElementById('cancel');
   const inputField = document.getElementById('watering-name');
 
-  document.querySelector('.btn-add').addEventListener('click', function () {
+  document.querySelector('.btn-min-add').addEventListener('click', function () {
     modal.classList.remove('hidden');
   });
 
@@ -76,9 +70,12 @@ function watering() {
     if (regadorNome) {
       const novoRegador = document.createElement('div');
       novoRegador.className = 'watering';
+      novoRegador.id = regadorNome;
       novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`;
+      localStorage.setItem(regadorNome,JSON.stringify({ nome: regadorNome }));
       novoRegador.querySelector('button').addEventListener('click', function () {
         this.parentElement.remove();
+        localStorage.removeItem(this.parentElement.id);
       });
       document.querySelector('.watering-list').appendChild(novoRegador);
     }
@@ -90,6 +87,14 @@ function watering() {
     inputField.value = '';
     modal.classList.add('hidden');
   });
+}
+
+//--------------------------------
+// Watering System
+//---------------------------------
+
+function wateringSystem(){
+
 }
 
 //--------------------------------
