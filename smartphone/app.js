@@ -204,29 +204,29 @@ function addPark() {
 function watering() {
   document.querySelectorAll('.btn-remove').forEach(button => {
     button.addEventListener('click', function () {
-      this.parentElement.parentElement.remove()
-    })
-  })
+      this.parentElement.parentElement.remove();
+    });
+  });
 
-  const modal = document.getElementById('popup')
-  const confirmButton = document.getElementById('confirm')
-  const cancelButton = document.getElementById('cancel')
-  const inputField = document.getElementById('watering-name')
+  const modal = document.getElementById('popup');
+  const confirmButton = document.getElementById('confirm');
+  const cancelButton = document.getElementById('cancel');
+  const inputField = document.getElementById('watering-name');
 
   document.querySelector('.btn-add').addEventListener('click', function () {
-    modal.classList.remove('hidden')
-  })
+    modal.classList.remove('hidden');
+  });
 
   confirmButton.addEventListener('click', function () {
     const regadorNome = inputField.value.trim()
     if (regadorNome) {
-      const novoRegador = document.createElement('div')
-      novoRegador.className = 'watering'
-      novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`
+      const novoRegador = document.createElement('div');
+      novoRegador.className = 'watering';
+      novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`;
       novoRegador.querySelector('button').addEventListener('click', function () {
-        this.parentElement.remove()
-      })
-      document.querySelector('.watering-list').appendChild(novoRegador)
+        this.parentElement.remove();
+      });
+      document.querySelector('.watering-list').appendChild(novoRegador);
     }
     inputField.value = ''
     modal.classList.add('hidden')
@@ -236,6 +236,14 @@ function watering() {
     inputField.value = ''
     modal.classList.add('hidden')
   })
+}
+
+//--------------------------------
+// Watering System
+//---------------------------------
+
+function wateringSystem(){
+
 }
 
 //--------------------------------
