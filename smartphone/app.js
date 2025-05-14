@@ -2,22 +2,24 @@ let currentPage = null
 
 window.onload = (event) => {
   loadContentIntoDiv('home/home.html', '.main')
+  changeNavegation('Parques')
   localStorage.removeItem('history')
 
-  document.getElementById('btn-home').addEventListener('click', (e) => {
+  document.getElementById('btnHome').addEventListener('click', (e) => {
     loadContentIntoDiv('home/home.html', '.main')
+    changeNavegation('Parques')
     localStorage.removeItem('history')
   })
 
   document.getElementById("nav-back").addEventListener('click', (e) => {
-    const history = localStorage.getItem('history')
+    const history = localStorage.getItem('history');
     if (history) {
-      const historyArray = history.split(',')
-      const lastPage = historyArray.pop()
-      localStorage.setItem('history', historyArray.join(','))
-      currentPage = null
+      const historyArray = history.split(',');
+      const lastPage = historyArray.pop();
+      localStorage.setItem('history', historyArray.join(','));
+      currentPage = null;
       if (lastPage) {
-        loadContentIntoDiv(lastPage, '.main')
+        loadContentIntoDiv(lastPage, '.main');
       }
     }
   })
@@ -30,7 +32,7 @@ window.onload = (event) => {
     }
   })
 
-  //loadContentIntoDiv('features/reports.html', '.main')
+  // loadContentIntoDiv('home/addpark.html', '.main')
 }
 
 function loadContentIntoDiv(url, targetSelector) {
@@ -49,23 +51,21 @@ function loadContentIntoDiv(url, targetSelector) {
 
       // Se tudo estiver bem, substituir o conteúdo do div com class=targetSelector pelo html
       if (targetDiv) {
-        targetDiv.innerHTML = html + `
-        <div id="overlay" class="hidden"></div>
-        <div id="popup" class="modal hidden"></div>
-        `
+        targetDiv.innerHTML = html
       }
 
       if (currentPage != null) {
-        const history = localStorage.getItem('history')
-        const historyArray = history ? history.split(',') : []
-        historyArray.push(currentPage)
-        localStorage.setItem('history', historyArray.join(','))
+        const history = localStorage.getItem('history');
+        const historyArray = history ? history.split(',') : [];
+        historyArray.push(currentPage);
+        localStorage.setItem('history', historyArray.join(','));
       } 
 
       currentPage = url
 
       if (url == "home/home.html") {
-        document.getElementById('nav-back').classList.add('hidden')
+        changeNavegation("Parques")
+        document.getElementById('nav-back').classList.add('hidden');
       } else {
         document.getElementById('nav-back').classList.remove('hidden')
       }
@@ -73,22 +73,18 @@ function loadContentIntoDiv(url, targetSelector) {
       switch (url) {
         case "home/home.html":
           home()
-          changeNavegation("Parques")
           break
         case "home/addpark.html":
           addPark()
           break
-         case "features/watering.html":
-           watering()
-           break
+        case "features/watering.html":
+          watering()
+          break
         case "features/humidity.html":
           humidity()
           break
         case "features/reports.html":
           reports()
-          break
-        case "park/features.html":
-          features()
           break
         case "features/addWatering_system.html":
           wateringSystem()
@@ -113,7 +109,7 @@ function changeNavegation(str) {
   const targetSpan = document.getElementById("nav-span")
   
   if (str.length > 20) {
-    str = str.substring(0, 16) + '...'
+    str = str.substring(0, 16) + '...';
   }
   
   targetSpan.innerHTML = str
@@ -135,55 +131,6 @@ function getContent(url) {
     .catch(error => {
       console.error('Error loading content:', error)
     })
-}
-
-//--------------------------------
-// Features
-//---------------------------------
-
-function features() {
-  document.getElementById('remPark').addEventListener('click', (event) => {
-    let modal = document.getElementById('popup')
-    const overlay = document.getElementById('overlay')
-    modal.classList.remove('hidden')
-    overlay.classList.remove('hidden')
-
-    let parkName = localStorage.getItem('selectedPark')
-
-    modal.innerHTML=`
-    <div class="modal-content">
-      <p>Desejas remover o parque: ${parkName}</p>
-      <div class="modal-buttons">
-        <button class="btn btn-rem" id="btn-yes">Yes</button>
-        <button class="btn" id="btn-no">No</button>
-      </div>
-    </div>
-    `
-
-    document.getElementById('btn-yes').addEventListener('click', (event) => {
-      let parks = JSON.parse(localStorage.getItem('parks')) || []
-      parks = parks.filter(park => park.name !== parkName)
-      localStorage.setItem('parks', JSON.stringify(parks))
-      localStorage.removeItem('selectedPark')
-
-      modal.classList.add('hidden')
-      overlay.classList.add('hidden')
-
-      loadContentIntoDiv('home/home.html', '.main')
-    })
-
-    document.getElementById('btn-no').addEventListener('click', (event) => {
-      modal.classList.add('hidden')
-      overlay.classList.add('hidden')
-    })
-  })
-
-  document.getElementById('overlay').addEventListener('click', () => {
-    const modal = document.getElementById('popup')
-    const overlay = document.getElementById('overlay')
-    modal.classList.add('hidden')
-    overlay.classList.add('hidden')
-  })
 }
 
 //--------------------------------
@@ -259,16 +206,6 @@ function addPark() {
 //---------------------------------
 
 function watering() {
-  document.querySelectorAll('.btn-remove').forEach(button => {
-    button.addEventListener('click', function () {
-      this.parentElement.remove()
-    })
-  })
-
-  const modal = document.getElementById('popup')
-  const confirmButton = document.getElementById('confirm')
-  const cancelButton = document.getElementById('cancel')
-  const inputField = document.getElementById('watering-name')
   const modal = document.getElementById('popup');
   const confirmButton = document.getElementById('confirm');
   const cancelButton = document.getElementById('cancel');
@@ -285,15 +222,13 @@ function watering() {
     `).join('')
 
   document.querySelector('.btn-min-add').addEventListener('click', function () {
-    modal.classList.remove('hidden')
-  })
     modal.classList.remove('hidden');
   });
 
   document.querySelectorAll('.btn-remove').forEach(btn => {
   btn.addEventListener('click', function () {
     let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-    waterings = waterings.filter(w => w.name !== this.parentElement.id);
+    waterings = waterings.filter(w => w.nome !== this.parentElement.id);
     localStorage.setItem('waterings', JSON.stringify(waterings));
     this.parentElement.remove();
   });
@@ -301,11 +236,7 @@ function watering() {
 
   confirmButton.addEventListener('click', function () {
     const regadorNome = inputField.value.trim()
-    if (regadorNome) {
-      const novoRegador = document.createElement('div')
-      novoRegador.className = 'watering'
-      novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`
-    let waterings= JSON.parse(localStorage.getItem('waterings')) || []
+    let waterings= JSON.parse(localStorage.getItem('watering')) || []
 
      if (waterings.some(waterings => waterings.name === regadorNome)) {
         alert('Já existe um regador com esse nome!')
@@ -322,9 +253,6 @@ function watering() {
       localStorage.setItem('waterings', JSON.stringify(waterings));
 
       novoRegador.querySelector('button').addEventListener('click', function () {
-        this.parentElement.remove()
-      })
-      document.querySelector('.watering-list').appendChild(novoRegador)
         let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
         waterings = waterings.filter(w => w.nome !== this.parentElement.id);
         localStorage.setItem('waterings', JSON.stringify(waterings));
@@ -468,8 +396,7 @@ function drawChart() {
 //---------------------------------
 
 function reports() {
-  const searchBtn = document.getElementById('btn-search')
-  
+  const searchBtn = document.getElementById('search-btn')
   if (searchBtn) {
     searchBtn.addEventListener('click', function (event) {
       event.preventDefault() // Previne o envio do formulário
@@ -486,9 +413,9 @@ function reports() {
       const to = new Date(toDate)
 
       // Verifica se a data fixa está dentro do intervalo
-      // if (fixedDate <= from || fixedDate >= to) {
-      //   return
-      // }
+      if (fixedDate <= from || fixedDate >= to) {
+        return
+      }
 
       const tbody = document.querySelector('.reports-container tbody')
       if (tbody) {
