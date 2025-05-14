@@ -2,7 +2,7 @@ window.onload = (event) => {
   loadContentIntoDiv('home/home.html', '.main')
 
   document.getElementById('btnHome').addEventListener('click', (e) => {
-    loadContentIntoDiv('home/home.html', '.main');
+    loadContentIntoDiv('home/home.html', '.main')
   })
 
   // Adicionar eventos aos botões para mudar de conteúdo
@@ -12,6 +12,8 @@ window.onload = (event) => {
       loadContentIntoDiv(e.target.dataset.url, '.main')
     }
   })
+
+  // loadContentIntoDiv('home/addpark.html', '.main')
 }
 
 function loadContentIntoDiv(url, targetSelector) {
@@ -33,8 +35,13 @@ function loadContentIntoDiv(url, targetSelector) {
         targetDiv.innerHTML = html
       }
 
-
       switch (url) {
+        case "home/home.html":
+          home()
+          break
+        case "home/addpark.html":
+          addPark()
+          break
         case "features/watering.html":
           watering()
           break
@@ -52,41 +59,101 @@ function loadContentIntoDiv(url, targetSelector) {
 }
 
 //--------------------------------
+// Home
+//---------------------------------
+
+function home() {
+  const parks = JSON.parse(localStorage.getItem('parks')) || []
+  const listItemsDiv = document.querySelector('.list-items')
+
+  if (listItemsDiv) {
+    listItemsDiv.innerHTML = parks.map(park => `
+      <div class="list-item">
+        <button class="btn">${park.name}</button>
+      </div>
+    `).join('')
+  }
+}
+
+//--------------------------------
+// Add Park
+//---------------------------------
+
+function addPark() {
+  document.getElementById('btn-ccl').addEventListener('click', (event) => {
+    event.preventDefault()
+
+    loadContentIntoDiv('home/home.html', '.main')
+  })
+  
+  document.getElementById('btn-add').addEventListener('click', (event) => {
+    event.preventDefault()
+    
+    const parkName = document.getElementById('park-name').value.trim()
+    const parkAltitude = document.getElementById('park-latitude').value.trim()
+    const parkLongitude = document.getElementById('park-longitude').value.trim()
+
+    if (parkName && parkAltitude && parkLongitude) {
+      const park = {
+        name: parkName,
+        latitude: parkAltitude,
+        longitude: parkLongitude,
+      }
+
+      let parks = JSON.parse(localStorage.getItem('parks')) || []
+      
+      if (parks.some(park => park.name === parkName)) {
+        alert('Park with this name already exists!')
+        return
+      }
+
+      parks.push(park)
+      localStorage.setItem('parks', JSON.stringify(parks))
+
+      loadContentIntoDiv('home/home.html', '.main')
+    }
+  })
+}
+
+//--------------------------------
 // Watering
 //---------------------------------
 
 function watering() {
+  document.querySelectorAll('.btn-remove').forEach(button => {
+    button.addEventListener('click', function () {
+      this.parentElement.parentElement.remove();
+    });
+  });
+
   const modal = document.getElementById('popup');
   const confirmButton = document.getElementById('confirm');
   const cancelButton = document.getElementById('cancel');
   const inputField = document.getElementById('watering-name');
 
-  document.querySelector('.btn-min-add').addEventListener('click', function () {
+  document.querySelector('.btn-add').addEventListener('click', function () {
     modal.classList.remove('hidden');
   });
 
   confirmButton.addEventListener('click', function () {
-    const regadorNome = inputField.value.trim();
+    const regadorNome = inputField.value.trim()
     if (regadorNome) {
       const novoRegador = document.createElement('div');
       novoRegador.className = 'watering';
-      novoRegador.id = regadorNome;
       novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`;
-      localStorage.setItem(regadorNome,JSON.stringify({ nome: regadorNome }));
       novoRegador.querySelector('button').addEventListener('click', function () {
         this.parentElement.remove();
-        localStorage.removeItem(this.parentElement.id);
       });
       document.querySelector('.watering-list').appendChild(novoRegador);
     }
-    inputField.value = '';
-    modal.classList.add('hidden');
-  });
+    inputField.value = ''
+    modal.classList.add('hidden')
+  })
 
   cancelButton.addEventListener('click', function () {
-    inputField.value = '';
-    modal.classList.add('hidden');
-  });
+    inputField.value = ''
+    modal.classList.add('hidden')
+  })
 }
 
 //--------------------------------
@@ -102,14 +169,14 @@ function wateringSystem(){
 //---------------------------------
 
 function humidity() {
-  google.charts.load('current', { packages: ['corechart'] });
-  google.charts.setOnLoadCallback(drawChart);
+  google.charts.load('current', { packages: ['corechart'] })
+  google.charts.setOnLoadCallback(drawChart)
 
   document.getElementById('btn-search').addEventListener('click', () => {
     event.preventDefault()
 
-    const fromDate = document.getElementById('fromDate').value;
-    const toDate = document.getElementById('toDate').value;
+    const fromDate = document.getElementById('fromDate').value
+    const toDate = document.getElementById('toDate').value
 
     const data = google.visualization.arrayToDataTable([
       ['Dia', 'M^2'],
@@ -117,18 +184,18 @@ function humidity() {
       ['28', 18],
       ['29', 20],
       ['30', 22]
-    ]);
+    ])
 
     const options = {
-      title: 'Hynudade - Abril',
+      title: 'Humidade - Abril',
       hAxis: { title: 'Dia' },
       vAxis: { title: 'Humidade m^2' },
       legend: 'none'
-    };
+    }
 
-    const chart = new google.visualization.LineChart(document.getElementById('myChart'));
-    chart.draw(data, options);
-  });
+    const chart = new google.visualization.LineChart(document.getElementById('myChart'))
+    chart.draw(data, options)
+  })
 }
 
 function drawChart() {
@@ -149,17 +216,17 @@ function drawChart() {
     ['13', 15],
     ['14', 17],
     ['15', 13]
-  ]);
+  ])
 
   const options = {
     title: 'Humidade - Abril',
     hAxis: { title: 'Dia' },
     vAxis: { title: 'Humidade m^2' },
     legend: 'none'
-  };
+  }
 
-  const chart = new google.visualization.LineChart(document.getElementById('myChart'));
-  chart.draw(data, options);
+  const chart = new google.visualization.LineChart(document.getElementById('myChart'))
+  chart.draw(data, options)
 }
 
 //--------------------------------
@@ -167,36 +234,36 @@ function drawChart() {
 //---------------------------------
 
 function reports() {
-  const searchBtn = document.getElementById('search-btn');
+  const searchBtn = document.getElementById('search-btn')
   if (searchBtn) {
     searchBtn.addEventListener('click', function (event) {
-      event.preventDefault(); // Previne o envio do formulário
+      event.preventDefault() // Previne o envio do formulário
 
-      const fromDate = document.getElementById('fromDate').value;
-      const toDate = document.getElementById('toDate').value;
-      const fixedDate = new Date('2025-05-03'); // Data fixa que não muda
+      const fromDate = document.getElementById('fromDate').value
+      const toDate = document.getElementById('toDate').value
+      const fixedDate = new Date('2025-05-03') // Data fixa que não muda
 
       if (!fromDate || !toDate) {
-        return;
+        return
       }
 
-      const from = new Date(fromDate);
-      const to = new Date(toDate);
+      const from = new Date(fromDate)
+      const to = new Date(toDate)
 
       // Verifica se a data fixa está dentro do intervalo
       if (fixedDate <= from || fixedDate >= to) {
-        return;
+        return
       }
 
-      const tbody = document.querySelector('.reports-container tbody');
+      const tbody = document.querySelector('.reports-container tbody')
       if (tbody) {
-        const newRow = document.createElement('tr');
+        const newRow = document.createElement('tr')
         newRow.innerHTML = `
           <th>03/05/2025</th>
           <th>Ver Detalhes</th>
-        `;
-        tbody.appendChild(newRow);
+        `
+        tbody.appendChild(newRow)
       }
-    });
+    })
   }
 }
