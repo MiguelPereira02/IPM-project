@@ -4,69 +4,7 @@
   </div>
 
   <div class="mid">
-   <button class="btn-mid-add">Programar Nova Rega +</button>
+   <button class="btn-mid-add" data-url='features/addWatering_system.html'>Programar Nova Rega +</button>
   </div>
 
-  <div id="popup" class="modal hidden">
-  <div class="modal-content">
-    <h3>Programar Nova Rega</h3>
-    <label for="watering-name">Nome da Rega:</label>
-    <input type="text" id="watering-name" />
-
-    <label for="watering-date">Data da Rega:</label>
-    <input type="date" id="watering-date" />
-
-    <label for="watering-ai">Gestão por IA</label>
-    <input type="checkbox" id="watering-ai" />
-      
-    <label for="watering-start">Hora de Início:</label>
-    <input type="time" id="watering-start" />
-
-    <label for="watering-end">Hora de Fim:</label>
-    <input type="time" id="watering-end" />
-
-    <label for="watering-max">Regadores:</label>
-    <input type="number" id="watering-max" min="1" />
-
-    
-    <label for="watering-days-input">Repetir:</label>
-    <div style="position: relative;">
-    <input type="text" id="watering-days-input" readonly placeholder="Escolha os dias..." onclick="toggleDaysDropdown()" />
-    <div id="watering-days" style="display:none;">
-    <label><input type="checkbox" value="Segunda-feira" onchange="updateDaysInput()"> Segunda-feira</label><br>
-    <label><input type="checkbox" value="Terça-feira" onchange="updateDaysInput()"> Terça-feira</label><br>
-    <label><input type="checkbox" value="Quarta-feira" onchange="updateDaysInput()"> Quarta-feira</label><br>
-    <label><input type="checkbox" value="Quinta-feira" onchange="updateDaysInput()"> Quinta-feira</label><br>
-    <label><input type="checkbox" value="Sexta-feira" onchange="updateDaysInput()"> Sexta-feira</label><br>
-    <label><input type="checkbox" value="Sábado" onchange="updateDaysInput()"> Sábado</label><br>
-    <label><input type="checkbox" value="Domingo" onchange="updateDaysInput()"> Domingo</label>
-    </div>
-  </div>
- </div>
-</div>
-<script>
-
-
-function toggleDaysDropdown() {
-  const dropdown = document.getElementById('watering-days');
-  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-}
-
-
-function updateDaysInput() {
-  const checkboxes = document.querySelectorAll('#watering-days input[type=checkbox]');
-  const selected = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
-  document.getElementById('watering-days-input').value = selected.join(', ');
-}
-
-document.addEventListener('click', function(event) {
-  dropdown.style.display = 'none';
-});
-</script>
-
-    <div class="modal-buttons">
-      <button id="cancel">Cancelar</button>
-      <button id="confirm">Confirmar</button>
-    </div>
-  </div>
-</div>
+  
