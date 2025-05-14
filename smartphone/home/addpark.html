@@ -1,0 +1,15 @@
+<form>
+  <label for="park-name">Nome:</label>
+  <input type="text" id="park-name" name="park-name" required>
+
+  <label for="park-latitude">Latitude:</label>
+  <input type="number" id="park-latitude" name="park-latitude" min="-90" max="90" step="0.1" required>
+
+  <label for="park-longitude">Longitude:</label>
+  <input type="number" id="park-longitude" name="park-longitude" min="-180" max="180" step="0.1" required>
+
+  <div class="btns-cntrls">
+    <button type="button" class="btn btn-ccl" id="btn-ccl">Cancelar</button>
+    <button type="submit" class="btn btn-add" id="btn-add">Adicionar</button>
+  </div>
+</form>

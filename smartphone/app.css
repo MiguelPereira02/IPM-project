@@ -13,12 +13,17 @@
 /* Global     
 /* ================================================== */
 
+* {
+  font-family: "Inter var", ui-sans-serif, system-ui, -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 100%;
+  font-weight: 600;
+  padding: 0;
+  margin: 0;
+}
+
 html,
 body {
   height: 100%;
-  margin: 0;
-  padding: 0;
-  font-family: 'Roboto', sans-serif;
 }
 
 body {
@@ -28,6 +33,48 @@ body {
   align-items: center;
 }
 
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  padding: 5px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #24292e;
+  vertical-align: middle;
+  background-color: #ffffff;
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  outline: none;
+  box-shadow: rgba(225, 228, 232, 0.2) 0px 1px 0px 0px inset;
+
+  height: 25px;
+}
+
+input:focus {
+  border-color: #44bb15;
+  outline: none;
+  box-shadow: rgba(25, 182, 11, 0.3) 0px 0px 0px 3px;
+}
+
+.btn-min-add {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+.btn-min-edit {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+/* button */
 button {
   background-color: #ffffff;
   color: #000000;
@@ -44,16 +91,74 @@ button:hover {
   color: #333333;
 }
 
-.btn-min-add {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
+.btn {
+  background-color: #c1d1c5;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  flex: 0 0 auto;
+
+  line-height: 1.5rem;
+  padding: .75rem 1.2rem;
+  text-align: center;
+  text-decoration: none #6B7280 solid;
+  text-decoration-thickness: auto;
+  transition-duration: .2s;
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(.4, 0, 0.2, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: auto;
 }
 
-.btn-min-edit {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
+.btn:hover {
+  background-color: #c5d4c9;
+}
+
+.btn:focus {
+  box-shadow: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .btn {
+    padding: .75rem 1.5rem;
+  }
+}
+
+.btn-ccl {
+  background-color: red;
+}
+
+.btn-ccl:hover {
+  background-color: #ff2525;
+}
+
+.btn-add {
+  background-color: green;
+}
+
+.btn-add:hover {
+  background-color: #19f124;
+}
+
+/* btns-cntrls */
+
+.btns-cntrls {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.btns-cntrls>* {
+  flex-grow: 1;
 }
 
 /* list */
@@ -71,14 +176,30 @@ button:hover {
   gap: 10px;
   justify-content: end;
   padding-right: 20px;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
-.list .list-item {
+.list .list-items {
   display: flex;
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
-  /* flex: 1; */
+}
+
+.list .list-items .list-item .btn {
+  width: 100%;
+}
+
+.list .list-items .list-item .magic-item {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.list .list-items .list-item .uc {
+  width: 20px;
+  height: auto;
 }
 
 /* ================================================== */
@@ -96,7 +217,6 @@ button:hover {
   height: 640px;
   display: flex;
   flex-direction: column;
-
   border-color: #000000;
   border-style: solid;
 }
@@ -113,6 +233,9 @@ button:hover {
   flex: 1;
   overflow: hidden;
   background-color: var(--greentwo);
+
+  /* TODO: Verificar se é necessário este padding */
+  padding: 10px;
 }
 
 /* Footer */
@@ -127,6 +250,8 @@ button:hover {
   justify-content: center;
   align-content: center;
   height: 100%;
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
 .footer .actions #btnHome {
@@ -155,12 +280,7 @@ button:hover {
 }
 
 /* TODO: Isto não deveria de estar assim */
-.park button {
-  height: 100%;
-  width: 100%;
-  font-size: 200%;
-  font-weight: bold;
-}
+.park button {}
 
 /* ================================================== */
 /* Park
@@ -327,14 +447,14 @@ button:hover {
   gap: 10px;
 }
 
-.btn-add {
+/* .btn-add {
   margin-top: auto;
   align-self: center;
   color: white;
   border: none;
   padding: 10px 20px;
   cursor: pointer;
-}
+} */
 
 .modal {
   position: fixed;
