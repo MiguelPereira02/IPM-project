@@ -1,14 +1,31 @@
 <div class="humidity-container">
+  <div class="title">
+    <h1>Dados</h1>
+    <hr>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab-button active">Humidade</button>
+    <button class="tab-button">Acidez</button>
+  </div>
+
   <div class="top">
     <form>
-      <label for="fromDate">De:</label>
-      <input type="date" id="fromDate" name="fromDate">
-      <label for="toDate">Até:</label>
-      <input type="date" id="toDate" name="toDate">
-      <button id="btn-search">Pesquisar</button>
+      <div class="filters">
+        <div>
+          <label for="fromDate">De:</label>
+          <input type="date" id="fromDate" name="fromDate">
+        </div>
+        <div>
+          <label for="toDate">Até:</label>
+          <input type="date" id="toDate" name="toDate">
+        </div>
+      </div>
+
+      <button class="btn" id="btn-search">Pesquisar</button>
     </form>
   </div>
   <div class="bottom">
-    <div id="myChart" style="max-width:700px; height:400px"></div>
+    <div id="myChart" style="max-width:630px; height:260px"></div>
   </div>
 </div>

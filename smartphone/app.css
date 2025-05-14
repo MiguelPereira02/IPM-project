@@ -66,6 +66,7 @@ input:focus {
   width: 55px;
   height: 55px;
   border-radius: 50%;
+  background-color: var(--sageone);
 }
 
 .btn-min-edit {
@@ -168,6 +169,7 @@ button:hover {
   flex-direction: column;
   flex: 1;
   overflow: hidden;
+  gap: 10px;
 }
 
 .list .controllers {
@@ -175,9 +177,6 @@ button:hover {
   flex-direction: row;
   gap: 10px;
   justify-content: end;
-  padding-right: 20px;
-  margin-top: 5px;
-  margin-bottom: 5px;
 }
 
 .list .list-items {
@@ -200,6 +199,120 @@ button:hover {
 .list .list-items .list-item .uc {
   width: 20px;
   height: auto;
+}
+
+.list .bottom {
+  display: flex;
+  flex-direction: row;
+  margin-top: auto;
+  gap: 10px;
+}
+
+.list .bottom>* {
+  flex: 1;
+}
+
+.btn-rem {
+  background-color: red;
+}
+
+.btn-rem:hover {
+  background-color: #ff2525;
+}
+
+.btn-edt {
+  background-color: var(--sageone);
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  flex-direction: row;
+}
+
+.tabs>* {
+  flex: 1;
+}
+
+.tab-button {
+  background-color: var(--sageone);
+  color: black;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tab-button:hover {
+  background-color: var(--greenthree);
+  color: white;
+}
+
+.tab-button.active {
+  background-color: var(--greenone);
+  color: white;
+  border-color: var(--greenone);
+}
+
+/* Filters (this is used in forms */
+
+.filters {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* table */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  text-align: left;
+}
+
+table th, 
+table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+table th {
+  background-color: var(--greenthree);
+  color: white;
+  font-weight: bold;
+}
+
+table tr:nth-child(even) {
+  background-color: var(--sageone);
+}
+
+table tr:nth-child(odd) {
+  background-color: var(--greentwo);
+}
+
+table tr:hover {
+  background-color: var(--greenone);
+  color: white;
+}
+
+/* header */
+
+h1 {
+  font-size: 2rem;
+}
+
+hr {
+  border: 1px solid var(--greenone);
 }
 
 /* ================================================== */
@@ -230,14 +343,17 @@ button:hover {
   display: flex;
   flex-direction: row;
   height: 100%;
-  gap: 10px;
 }
 
 .navegation .nav-content #nav-span {
   align-self: center;
   font-size: 30px;
+  margin-left: 10px;
 } 
 
+.navegation #nav-back {
+  background-color: var(--sageone);
+}
 
 /* TODO: Se calhar fica melhor colocar margin top e margin bottom */
 .main {
@@ -267,136 +383,13 @@ button:hover {
   margin-bottom: 5px;
 }
 
-.footer .actions #btnHome {
-  background-color: rgb(255, 255, 255);
+.footer .actions #btn-home {
+  background-color: var(--sageone);
   width: 70px;
   height: 70px;
   font-weight: bold;
   font-size: 150%;
   border-radius: 50%;
-}
-
-/* ================================================== */
-/* Park
-/* ================================================== */
-
-.feature-list {
-  display: flex;
-  flex-direction: column;
-  background-color: rgb(255, 255, 255);
-  gap: 10px;
-}
-
-.feature {
-  height: 100px;
-  background-color: rgb(255, 255, 255);
-}
-
-.feature button {
-  height: 100%;
-  width: 100%;
-  font-size: 200%;
-  font-weight: bold;
-}
-
-/* ================================================== */
-/* Reports
-/* ================================================== */
-
-.reports-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-/* Top */
-
-.reports-container .top {
-  flex: 0.5;
-}
-
-.reports-container .top form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.reports-container .top form label {
-  color: black;
-  font-weight: bold;
-  font-size: 150%;
-}
-
-.reports-container .top form input {
-  height: 50px;
-}
-
-.reports-container .top form button {
-  height: 50px;
-  font-size: 150%;
-  font-weight: bold;
-}
-
-/* mid */
-.reports-container .mid {
-  flex: 0.001;
-}
-
-.reports-container .mid h1 {
-  color: black;
-}
-
-/* Bottom */
-
-.reports-container .bottom {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.reports-container .bottom table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: auto;
-  border-color: black;
-}
-
-.reports-container .bottom table thead {
-  background-color: #ffffff;
-  color: rgb(0, 0, 0);
-}
-
-.reports-container .bottom table tbody {
-  background-color: #ffffff;
-  color: black;
-}
-
-.reports-container .bottom table th,
-.reports-container .bottom table td {
-  border: 1px solid black;
-  padding: 8px;
-  text-align: center;
-}
-
-/* ================================================== */
-/* Functionalities
-/* ================================================== */
-
-.functionality-list {
-  display: flex;
-  flex-direction: column;
-  background-color: rgb(255, 255, 255);
-  gap: 10px;
-}
-
-.functionality {
-  height: 100px;
-  background-color: rgb(255, 255, 255);
-}
-
-.functionality button {
-  height: 100%;
-  width: 100%;
 }
 
 /* ================================================== */
@@ -440,15 +433,6 @@ button:hover {
   flex-direction: column;
   gap: 10px;
 }
-
-/* .btn-add {
-  margin-top: auto;
-  align-self: center;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  cursor: pointer;
-} */
 
 .modal {
   position: fixed;
@@ -501,6 +485,17 @@ button:hover {
 }
 
 /* ================================================== */
+/* Reports
+/* ================================================== */
+
+.reports-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+/* ================================================== */
 /* Humidity
 /* ================================================== */
 
@@ -508,68 +503,5 @@ button:hover {
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-
-/* Top */
-
-.humidity-container .top {
-  flex: 0.5;
-}
-
-.humidity-container .top form {
-  display: flex;
-  flex-direction: column;
   gap: 10px;
-}
-
-.humidity-container .top form label {
-  color: black;
-  font-weight: bold;
-  font-size: 150%;
-}
-
-.humidity-container .top form input {
-  height: 50px;
-}
-
-.humidity-container .top form button {
-  height: 50px;
-  font-size: 150%;
-  font-weight: bold;
-}
-
-/* Bottom */
-
-.humidity-container .bottom {
-  flex: 1;
-}
-
-.humidity-container .bottom table {
-  width: 100%;
-  border-color: black;
-}
-
-.humidity-container .bottom table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.humidity-container .bottom table th {
-  background-color: #ffffff;
-  color: white;
-}
-
-.humidity-container .bottom table tr:nth-child(even) {
-  background-color: #a7c4a0;
-}
-
-.humidity-container .bottom table tr:nth-child(odd) {
-  background-color: #7a9d6f;
-}
-
-.humidity-container .bottom table th,
-.humidity-container .bottom table td {
-  border: 1px solid black;
-  padding: 8px;
-  text-align: center;
 }
