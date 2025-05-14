@@ -1,16 +1,23 @@
 <div class="reports-container">
+  <div class="title">
+    <h1>Relatórios</h1>
+    <hr>
+  </div>
   <div class="top">
     <form>
-      <label for="fromDate">De:</label>
-      <input type="date" id="fromDate" name="fromDate">
-      <label for="toDate">Até:</label>
-      <input type="date" id="toDate" name="toDate">
-      <button id="search-btn">Pesquisar</button>
-    </form>
-  </div>
+      <div class="filters">
+        <div class="filter">
+          <label for="fromDate">De:</label>
+          <input type="date" id="fromDate" name="fromDate" required>
+        </div>
+        <div class="filter">
+          <label for="toDate">Até:</label>
+          <input type="date" id="toDate" name="toDate" required>
+        </div>
+      </div>
 
-  <div class="mid">
-    <h1>Relatórios:</h1>
+      <button class="btn" id="btn-search">Pesquisar</button>
+    </form>
   </div>
 
   <div class="bottom">

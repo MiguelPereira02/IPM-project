@@ -2,12 +2,10 @@ let currentPage = null
 
 window.onload = (event) => {
   loadContentIntoDiv('home/home.html', '.main')
-  changeNavegation('Parques')
   localStorage.removeItem('history')
 
-  document.getElementById('btnHome').addEventListener('click', (e) => {
+  document.getElementById('btn-home').addEventListener('click', (e) => {
     loadContentIntoDiv('home/home.html', '.main')
-    changeNavegation('Parques')
     localStorage.removeItem('history')
   })
 
@@ -32,7 +30,7 @@ window.onload = (event) => {
     }
   })
 
-  // loadContentIntoDiv('home/addpark.html', '.main')
+  //loadContentIntoDiv('features/reports.html', '.main')
 }
 
 function loadContentIntoDiv(url, targetSelector) {
@@ -64,7 +62,6 @@ function loadContentIntoDiv(url, targetSelector) {
       currentPage = url
 
       if (url == "home/home.html") {
-        changeNavegation("Parques")
         document.getElementById('nav-back').classList.add('hidden');
       } else {
         document.getElementById('nav-back').classList.remove('hidden')
@@ -73,13 +70,14 @@ function loadContentIntoDiv(url, targetSelector) {
       switch (url) {
         case "home/home.html":
           home()
+          changeNavegation("Parques")
           break
         case "home/addpark.html":
           addPark()
           break
-        case "features/watering.html":
-          watering()
-          break
+         case "features/watering.html":
+           watering()
+           break
         case "features/humidity.html":
           humidity()
           break
@@ -396,7 +394,8 @@ function drawChart() {
 //---------------------------------
 
 function reports() {
-  const searchBtn = document.getElementById('search-btn')
+  const searchBtn = document.getElementById('btn-search')
+  
   if (searchBtn) {
     searchBtn.addEventListener('click', function (event) {
       event.preventDefault() // Previne o envio do formulário
@@ -413,9 +412,9 @@ function reports() {
       const to = new Date(toDate)
 
       // Verifica se a data fixa está dentro do intervalo
-      if (fixedDate <= from || fixedDate >= to) {
-        return
-      }
+      // if (fixedDate <= from || fixedDate >= to) {
+      //   return
+      // }
 
       const tbody = document.querySelector('.reports-container tbody')
       if (tbody) {
