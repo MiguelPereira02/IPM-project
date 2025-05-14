@@ -5,7 +5,7 @@ window.onload = (event) => {
   changeNavegation('Parques')
   localStorage.removeItem('history')
 
-  document.getElementById('btnHome').addEventListener('click', (e) => {
+  document.getElementById('btn-home').addEventListener('click', (e) => {
     loadContentIntoDiv('home/home.html', '.main')
     changeNavegation('Parques')
     localStorage.removeItem('history')
