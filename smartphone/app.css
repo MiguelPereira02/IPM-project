@@ -508,3 +508,43 @@ hr {
   height: 100%;
   gap: 10px;
 }
+
+/* ================================================== */
+/* Daltonic Mode
+/* ================================================== */
+
+body.daltonic-mode {
+  --greenone: #00429d;
+  --greentwo: #73d055;
+  --greenthree: #f5c800; 
+  --sageone: #ff6f61; 
+  --text-color: #000000; /
+}
+
+body.daltonic-mode {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+body.daltonic-mode .navegation {
+  background-color: var(--greenthree);
+}
+
+body.daltonic-mode .footer {
+  background-color: var(--greenone);
+}
+
+body.daltonic-mode .footer .actions #btn-home {
+  background-color: var(--sageone);
+  color: var(--text-color);
+}
+
+body.daltonic-mode .btn {
+  background-color: var(--greentwo);
+  color: var(--text-color);
+}
+
+body.daltonic-mode .btn:hover {
+  background-color: var(--greenthree);
+  color: var(--text-color);
+}
