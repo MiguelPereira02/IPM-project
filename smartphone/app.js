@@ -100,6 +100,9 @@ function loadContentIntoDiv(url, targetSelector, update) {
         case "features/addWatering_system.html":
           wateringSystem()
           break
+        case "features/watering_system.html":
+          getAllWateringSys()
+          break
         
       }
     })
@@ -406,30 +409,39 @@ waterings.forEach(water => {
     container.appendChild(label);
 });
 
-document.addEventListener('DOMContentLoaded', function() {
-  const input = document.getElementById('watering-days-input');
-  const dropdown = document.getElementById('watering-days-dropdown');
-  if (!input || !dropdown) return;
-
-  input.addEventListener('click', function(e) {
-    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-    e.stopPropagation();
-  });
-
-  dropdown.querySelectorAll('input[type=checkbox]').forEach(cb => {
-    cb.addEventListener('change', function() {
-      const selected = Array.from(dropdown.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
-      input.value = selected.join(', ');
-    });
-  });
-
-  document.addEventListener('click', function(event) {
-    if (!input.contains(event.target) && !dropdown.contains(event.target)) {
-      dropdown.style.display = 'none';
-    }
-  });
+document.getElementById('confirm').addEventListener('click', () => {
+  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
+  const newWateringSys = {
+    name: document.getElementById('watering-name').value.trim(),
+    date: document.getElementById('watering-date').value,
+    wateringAI: document.getElementById('watering-ai').checked
+  }
+  wateringSys.push(newWateringSys);
+  localStorage.setItem('wateringSys', JSON.stringify(wateringSys));
 });
 }
+
+function getAllWateringSys() {
+  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
+  const listItemsWatering = document.querySelector('.system-list');
+  if (!listItemsWatering) return;
+
+  // Se não houver sistemas de rega, mostra mensagem
+  if (wateringSys.length === 0) {
+    listItemsWatering.innerHTML = '<p style="text-align:center; color:#888;">Nenhuma rega programada.</p>';
+    return;
+  }
+
+  // Gera o HTML para cada sistema de rega
+  listItemsWatering.innerHTML = wateringSys.map(water => `
+    <div class="watering" id="${water.name}">
+      <h4>${water.name}</h4>
+      <p>Data: ${water.date || ''}</p>
+      <p>AI: ${water.wateringAI ? 'Sim' : 'Não'}</p>
+    </div>
+  `).join('');
+}
+  
 
 //--------------------------------
 // Humidity
