@@ -226,6 +226,19 @@ button:hover {
   flex: 0.13;
 }
 
+.navegation .nav-content {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  gap: 10px;
+}
+
+.navegation .nav-content #nav-span {
+  align-self: center;
+  font-size: 30px;
+} 
+
+
 /* TODO: Se calhar fica melhor colocar margin top e margin bottom */
 .main {
   display: flex;
@@ -262,25 +275,6 @@ button:hover {
   font-size: 150%;
   border-radius: 50%;
 }
-
-/* ================================================== */
-/* Home     
-/* ================================================== */
-
-.park-list {
-  display: flex;
-  flex-direction: column;
-  background-color: rgb(255, 255, 255);
-  gap: 10px;
-}
-
-.park {
-  height: 100px;
-  background-color: rgb(255, 255, 255);
-}
-
-/* TODO: Isto não deveria de estar assim */
-.park button {}
 
 /* ================================================== */
 /* Park

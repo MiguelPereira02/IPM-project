@@ -1,8 +1,27 @@
+let currentPage = null
+
 window.onload = (event) => {
   loadContentIntoDiv('home/home.html', '.main')
+  changeNavegation('Parques')
+  localStorage.removeItem('history')
 
   document.getElementById('btnHome').addEventListener('click', (e) => {
     loadContentIntoDiv('home/home.html', '.main')
+    changeNavegation('Parques')
+    localStorage.removeItem('history')
+  })
+
+  document.getElementById("nav-back").addEventListener('click', (e) => {
+    const history = localStorage.getItem('history');
+    if (history) {
+      const historyArray = history.split(',');
+      const lastPage = historyArray.pop();
+      localStorage.setItem('history', historyArray.join(','));
+      currentPage = null;
+      if (lastPage) {
+        loadContentIntoDiv(lastPage, '.main');
+      }
+    }
   })
 
   // Adicionar eventos aos botões para mudar de conteúdo
@@ -35,6 +54,22 @@ function loadContentIntoDiv(url, targetSelector) {
         targetDiv.innerHTML = html
       }
 
+      if (currentPage != null) {
+        const history = localStorage.getItem('history');
+        const historyArray = history ? history.split(',') : [];
+        historyArray.push(currentPage);
+        localStorage.setItem('history', historyArray.join(','));
+      } 
+
+      currentPage = url
+
+      if (url == "home/home.html") {
+        changeNavegation("Parques")
+        document.getElementById('nav-back').classList.add('hidden');
+      } else {
+        document.getElementById('nav-back').classList.remove('hidden')
+      }
+
       switch (url) {
         case "home/home.html":
           home()
@@ -58,6 +93,42 @@ function loadContentIntoDiv(url, targetSelector) {
     })
 }
 
+function changeMain(html) {
+  const targetDiv = document.querySelector(".main")
+
+  if (targetDiv) {
+    targetDiv.innerHTML = html
+  }
+}
+
+function changeNavegation(str) {
+  const targetSpan = document.getElementById("nav-span")
+  
+  if (str.length > 20) {
+    str = str.substring(0, 16) + '...';
+  }
+  
+  targetSpan.innerHTML = str
+}
+
+function getContent(url) {
+  // fetch retorna um ficheiro (neste caso estamos a usar localmente)
+  fetch(url)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+
+      return response.text()
+    })
+    .then(html => {
+      return html
+    })
+    .catch(error => {
+      console.error('Error loading content:', error)
+    })
+}
+
 //--------------------------------
 // Home
 //---------------------------------
@@ -72,6 +143,17 @@ function home() {
         <button class="btn">${park.name}</button>
       </div>
     `).join('')
+
+    listItemsDiv.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const parkName = button.textContent.trim()
+
+        loadContentIntoDiv('park/features.html', '.main')
+        changeNavegation("Parque: " + parkName)
+
+        localStorage.setItem('selectedPark', parkName)
+      })
+    })
   }
 }
 
@@ -85,10 +167,10 @@ function addPark() {
 
     loadContentIntoDiv('home/home.html', '.main')
   })
-  
+
   document.getElementById('btn-add').addEventListener('click', (event) => {
     event.preventDefault()
-    
+
     const parkName = document.getElementById('park-name').value.trim()
     const parkAltitude = document.getElementById('park-latitude').value.trim()
     const parkLongitude = document.getElementById('park-longitude').value.trim()
@@ -101,7 +183,7 @@ function addPark() {
       }
 
       let parks = JSON.parse(localStorage.getItem('parks')) || []
-      
+
       if (parks.some(park => park.name === parkName)) {
         alert('Park with this name already exists!')
         return
