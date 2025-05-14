@@ -228,7 +228,7 @@ function watering() {
   document.querySelectorAll('.btn-remove').forEach(btn => {
   btn.addEventListener('click', function () {
     let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-    waterings = waterings.filter(w => w.nome !== this.parentElement.id);
+    waterings = waterings.filter(w => w.name !== this.parentElement.id);
     localStorage.setItem('waterings', JSON.stringify(waterings));
     this.parentElement.remove();
   });
@@ -236,7 +236,7 @@ function watering() {
 
   confirmButton.addEventListener('click', function () {
     const regadorNome = inputField.value.trim()
-    let waterings= JSON.parse(localStorage.getItem('watering')) || []
+    let waterings= JSON.parse(localStorage.getItem('waterings')) || []
 
      if (waterings.some(waterings => waterings.name === regadorNome)) {
         alert('Já existe um regador com esse nome!')
@@ -274,7 +274,6 @@ function watering() {
   })
 }
 }
-
 
 
 //--------------------------------
