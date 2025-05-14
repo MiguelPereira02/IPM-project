@@ -202,7 +202,7 @@ function addPark() {
 function watering() {
   document.querySelectorAll('.btn-remove').forEach(button => {
     button.addEventListener('click', function () {
-      this.parentElement.parentElement.remove();
+      this.parentElement.remove();
     });
   });
 
@@ -211,7 +211,7 @@ function watering() {
   const cancelButton = document.getElementById('cancel');
   const inputField = document.getElementById('watering-name');
 
-  document.querySelector('.btn-add').addEventListener('click', function () {
+  document.querySelector('.btn-min-add').addEventListener('click', function () {
     modal.classList.remove('hidden');
   });
 

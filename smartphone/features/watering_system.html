@@ -32,7 +32,7 @@
     <label for="watering-days-input">Repetir:</label>
     <div style="position: relative;">
     <input type="text" id="watering-days-input" readonly placeholder="Escolha os dias..." onclick="toggleDaysDropdown()" />
-    <div id="watering-days-dropdown" style="display:none;">
+    <div id="watering-days" style="display:none;">
     <label><input type="checkbox" value="Segunda-feira" onchange="updateDaysInput()"> Segunda-feira</label><br>
     <label><input type="checkbox" value="Terça-feira" onchange="updateDaysInput()"> Terça-feira</label><br>
     <label><input type="checkbox" value="Quarta-feira" onchange="updateDaysInput()"> Quarta-feira</label><br>
@@ -48,13 +48,13 @@
 
 
 function toggleDaysDropdown() {
-  const dropdown = document.getElementById('watering-days-dropdown');
+  const dropdown = document.getElementById('watering-days');
   dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
 }
 
 
 function updateDaysInput() {
-  const checkboxes = document.querySelectorAll('#watering-days-dropdown input[type=checkbox]');
+  const checkboxes = document.querySelectorAll('#watering-days input[type=checkbox]');
   const selected = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
   document.getElementById('watering-days-input').value = selected.join(', ');
 }
