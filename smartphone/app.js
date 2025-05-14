@@ -86,6 +86,10 @@ function loadContentIntoDiv(url, targetSelector) {
         case "features/reports.html":
           reports()
           break
+        case "features/addWatering_system.html":
+          wateringSystem()
+          break
+        
       }
     })
     .catch(error => {
@@ -202,31 +206,63 @@ function addPark() {
 //---------------------------------
 
 function watering() {
-  document.querySelectorAll('.btn-remove').forEach(button => {
-    button.addEventListener('click', function () {
-      this.parentElement.remove();
-    });
-  });
-
   const modal = document.getElementById('popup');
   const confirmButton = document.getElementById('confirm');
   const cancelButton = document.getElementById('cancel');
   const inputField = document.getElementById('watering-name');
 
+  const listItemsWatering = document.querySelector('.watering-list')
+
+  if (listItemsWatering) {
+    let waterings= JSON.parse(localStorage.getItem('waterings')) || [];
+    listItemsWatering.innerHTML = waterings.map(water=> `
+      <div class="watering" id="${water.name}">
+       <h4>${water.name}</h4><button class="btn-remove">X</button>;
+      </div>
+    `).join('')
+
   document.querySelector('.btn-min-add').addEventListener('click', function () {
     modal.classList.remove('hidden');
   });
 
+  document.querySelectorAll('.btn-remove').forEach(btn => {
+  btn.addEventListener('click', function () {
+    let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+    waterings = waterings.filter(w => w.name !== this.parentElement.id);
+    localStorage.setItem('waterings', JSON.stringify(waterings));
+    this.parentElement.remove();
+  });
+});
+
   confirmButton.addEventListener('click', function () {
     const regadorNome = inputField.value.trim()
-    if (regadorNome) {
+    let waterings= JSON.parse(localStorage.getItem('waterings')) || []
+
+     if (waterings.some(waterings => waterings.name === regadorNome)) {
+        alert('Já existe um regador com esse nome!')
+      }
+    else if (regadorNome) {
+      const watering = {
+        name: regadorNome
+      }
       const novoRegador = document.createElement('div');
       novoRegador.className = 'watering';
-      novoRegador.innerHTML = `<h4>${regadorNome}</h4><button class="btn-remove">X</button>`;
+      novoRegador.id = regadorNome;
+      novoRegador.innerHTML = `<h4>${watering.name}</h4><button class="btn-remove">X</button>`;
+      waterings.push(watering);   
+      localStorage.setItem('waterings', JSON.stringify(waterings));
+
       novoRegador.querySelector('button').addEventListener('click', function () {
+        let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+        waterings = waterings.filter(w => w.nome !== this.parentElement.id);
+        localStorage.setItem('waterings', JSON.stringify(waterings));
         this.parentElement.remove();
       });
+
       document.querySelector('.watering-list').appendChild(novoRegador);
+    }
+    else{
+      alert('Por favor, insira um nome para o regador.')
     }
     inputField.value = ''
     modal.classList.add('hidden')
@@ -237,13 +273,57 @@ function watering() {
     modal.classList.add('hidden')
   })
 }
+}
+
+
 
 //--------------------------------
 // Watering System
 //---------------------------------
 
 function wateringSystem(){
+  document.getElementById("watering-ai").addEventListener('change', function() {
+    if (this.checked) {
+      document.getElementById("hidden-funcionality").style.display = "none";
+    }
+    else{
+      document.getElementById("hidden-funcionality").style.display = "block";
+    }
+  });
 
+  const container = document.getElementById('regadores-checkbox-list');
+container.innerHTML = '';
+let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+waterings.forEach(water => {
+    const label = document.createElement('label');
+    label.style.display = 'block';
+    label.innerHTML = `<input type="checkbox" name="regadores" value="${water.name}"> ${water.name}`;
+    container.appendChild(label);
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  const input = document.getElementById('watering-days-input');
+  const dropdown = document.getElementById('watering-days-dropdown');
+  if (!input || !dropdown) return;
+
+  input.addEventListener('click', function(e) {
+    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    e.stopPropagation();
+  });
+
+  dropdown.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      const selected = Array.from(dropdown.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
+      input.value = selected.join(', ');
+    });
+  });
+
+  document.addEventListener('click', function(event) {
+    if (!input.contains(event.target) && !dropdown.contains(event.target)) {
+      dropdown.style.display = 'none';
+    }
+  });
+});
 }
 
 //--------------------------------
