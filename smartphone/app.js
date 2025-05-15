@@ -576,7 +576,8 @@ document.addEventListener('DOMContentLoaded', () => {
     daltonicButton.addEventListener('click', () => {
       isDaltonicMode = !isDaltonicMode;
       document.body.classList.toggle('daltonic-mode', isDaltonicMode);
-      daltonicButton.textContent = `Modo Daltonico: ${isDaltonicMode ? 'ON' : 'OFF'}`;
+      const icon = daltonicButton.querySelector('i');
+      icon.className = isDaltonicMode ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
     });
   }
 });
