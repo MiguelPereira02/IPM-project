@@ -563,3 +563,20 @@ function reports() {
     })
   }
 }
+
+//--------------------------------
+// Daltonic Mode
+//---------------------------------
+
+document.addEventListener('DOMContentLoaded', () => {
+  const daltonicButton = document.getElementById('btn-daltonic-mode');
+  let isDaltonicMode = false;
+
+  if (daltonicButton) {
+    daltonicButton.addEventListener('click', () => {
+      isDaltonicMode = !isDaltonicMode;
+      document.body.classList.toggle('daltonic-mode', isDaltonicMode);
+      daltonicButton.textContent = `Modo Daltonico: ${isDaltonicMode ? 'ON' : 'OFF'}`;
+    });
+  }
+});
