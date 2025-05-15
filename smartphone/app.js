@@ -12,16 +12,7 @@ window.onload = (event) => {
   })
 
   document.getElementById("nav-back").addEventListener('click', (e) => {
-    const history = localStorage.getItem('history')
-    if (history) {
-      const historyArray = history.split(',')
-      const lastPage = historyArray.pop()
-      localStorage.setItem('history', historyArray.join(','))
-      currentPage = null
-      if (lastPage) {
-        loadContentIntoDiv(lastPage, '.main')
-      }
-    }
+    goback()
   })
 
   // Adicionar eventos aos botões para mudar de conteúdo
@@ -33,6 +24,19 @@ window.onload = (event) => {
   })
 
   //loadContentIntoDiv('features/reports.html', '.main')
+}
+
+function goback() {
+  const history = localStorage.getItem('history')
+  if (history) {
+    const historyArray = history.split(',')
+    const lastPage = historyArray.pop()
+    localStorage.setItem('history', historyArray.join(','))
+    currentPage = null
+    if (lastPage) {
+      loadContentIntoDiv(lastPage, '.main')
+    }
+  }
 }
 
 function loadContentIntoDiv(url, targetSelector, update) {
@@ -56,14 +60,14 @@ function loadContentIntoDiv(url, targetSelector, update) {
         <div id="popup" class="modal hidden"></div>
         `
       }
-      
+
       if (!update === true) {
         if (currentPage != null) {
           const history = localStorage.getItem('history')
           const historyArray = history ? history.split(',') : []
           historyArray.push(currentPage)
           localStorage.setItem('history', historyArray.join(','))
-        } 
+        }
 
         currentPage = url
       }
@@ -77,6 +81,7 @@ function loadContentIntoDiv(url, targetSelector, update) {
       switch (url) {
         case "home/home.html":
           home()
+          localStorage.removeItem('history')
           changeNavegation("Parques")
           break
         case "home/editpark.html":
@@ -85,9 +90,9 @@ function loadContentIntoDiv(url, targetSelector, update) {
         case "home/addpark.html":
           addPark()
           break
-         case "features/watering.html":
-           watering()
-           break
+        case "features/watering.html":
+          watering()
+          break
         case "features/humidity.html":
           humidity()
           break
@@ -100,7 +105,7 @@ function loadContentIntoDiv(url, targetSelector, update) {
         case "features/addWatering_system.html":
           wateringSystem()
           break
-        
+
       }
     })
     .catch(error => {
@@ -118,11 +123,11 @@ function changeMain(html) {
 
 function changeNavegation(str) {
   const targetSpan = document.getElementById("nav-span")
-  
+
   if (str.length > 20) {
     str = str.substring(0, 16) + '...'
   }
-  
+
   targetSpan.innerHTML = str
 }
 
@@ -144,6 +149,8 @@ function getContent(url) {
     })
 }
 
+
+
 //--------------------------------
 // Features
 //---------------------------------
@@ -161,7 +168,7 @@ function features() {
 
     let parkName = localStorage.getItem('selectedPark')
 
-    modal.innerHTML=`
+    modal.innerHTML = `
     <div class="modal-content">
       <p>Desejas remover o parque: ${parkName}</p>
       <div class="modal-buttons">
@@ -180,7 +187,7 @@ function features() {
       modal.classList.add('hidden')
       overlay.classList.add('hidden')
 
-      loadContentIntoDiv('home/home.html', '.main')
+      goback()
     })
 
     document.getElementById('btn-no').addEventListener('click', (event) => {
@@ -206,6 +213,13 @@ function home() {
   const listItemsDiv = document.querySelector('.list-items')
 
   if (listItemsDiv) {
+    if (parks.length === 0) {
+      document.getElementById("list-empty").classList.remove('hidden')
+      return;
+    }
+
+    document.getElementById("list-empty").classList.add('hidden')
+
     listItemsDiv.innerHTML = parks.map(park => `
       <div class="list-item">
         <button class="btn">${park.name}</button>
@@ -233,7 +247,7 @@ function editPark() {
   document.getElementById('btn-ccl').addEventListener('click', (event) => {
     event.preventDefault()
 
-    loadContentIntoDiv('park/features.html', '.main')
+    goback()
   })
 
   document.getElementById('btn-add').addEventListener('click', (event) => {
@@ -261,7 +275,9 @@ function editPark() {
       localStorage.setItem('parks', JSON.stringify(parks));
       localStorage.setItem('selectedPark', parkName);
 
-      loadContentIntoDiv('park/features.html', '.main', true)
+      /* TODO go back to the last page */
+
+      goback()
       changeNavegation("Parque: " + parkName)
     }
   })
@@ -320,65 +336,65 @@ function watering() {
   const listItemsWatering = document.querySelector('.watering-list')
 
   if (listItemsWatering) {
-    let waterings= JSON.parse(localStorage.getItem('waterings')) || [];
-    listItemsWatering.innerHTML = waterings.map(water=> `
+    let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+    listItemsWatering.innerHTML = waterings.map(water => `
       <div class="watering" id="${water.name}">
        <h4>${water.name}</h4><button class="btn-remove">X</button>;
       </div>
     `).join('')
 
-  document.querySelector('.btn-min-add').addEventListener('click', function () {
-    modal.classList.remove('hidden');
-  });
+    document.querySelector('.btn-min-add').addEventListener('click', function () {
+      modal.classList.remove('hidden');
+    });
 
-  document.querySelectorAll('.btn-remove').forEach(btn => {
-  btn.addEventListener('click', function () {
-    let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-    waterings = waterings.filter(w => w.name !== this.parentElement.id);
-    localStorage.setItem('waterings', JSON.stringify(waterings));
-    this.parentElement.remove();
-  });
-});
-
-  confirmButton.addEventListener('click', function () {
-    const regadorNome = inputField.value.trim()
-    let waterings= JSON.parse(localStorage.getItem('waterings')) || []
-
-     if (waterings.some(waterings => waterings.name === regadorNome)) {
-        alert('Já existe um regador com esse nome!')
-      }
-    else if (regadorNome) {
-      const watering = {
-        name: regadorNome
-      }
-      const novoRegador = document.createElement('div');
-      novoRegador.className = 'watering';
-      novoRegador.id = regadorNome;
-      novoRegador.innerHTML = `<h4>${watering.name}</h4><button class="btn-remove">X</button>`;
-      waterings.push(watering);   
-      localStorage.setItem('waterings', JSON.stringify(waterings));
-
-      novoRegador.querySelector('button').addEventListener('click', function () {
+    document.querySelectorAll('.btn-remove').forEach(btn => {
+      btn.addEventListener('click', function () {
         let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-        waterings = waterings.filter(w => w.nome !== this.parentElement.id);
+        waterings = waterings.filter(w => w.name !== this.parentElement.id);
         localStorage.setItem('waterings', JSON.stringify(waterings));
         this.parentElement.remove();
       });
+    });
 
-      document.querySelector('.watering-list').appendChild(novoRegador);
-    }
-    else{
-      alert('Por favor, insira um nome para o regador.')
-    }
-    inputField.value = ''
-    modal.classList.add('hidden')
-  })
+    confirmButton.addEventListener('click', function () {
+      const regadorNome = inputField.value.trim()
+      let waterings = JSON.parse(localStorage.getItem('waterings')) || []
 
-  cancelButton.addEventListener('click', function () {
-    inputField.value = ''
-    modal.classList.add('hidden')
-  })
-}
+      if (waterings.some(waterings => waterings.name === regadorNome)) {
+        alert('Já existe um regador com esse nome!')
+      }
+      else if (regadorNome) {
+        const watering = {
+          name: regadorNome
+        }
+        const novoRegador = document.createElement('div');
+        novoRegador.className = 'watering';
+        novoRegador.id = regadorNome;
+        novoRegador.innerHTML = `<h4>${watering.name}</h4><button class="btn-remove">X</button>`;
+        waterings.push(watering);
+        localStorage.setItem('waterings', JSON.stringify(waterings));
+
+        novoRegador.querySelector('button').addEventListener('click', function () {
+          let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+          waterings = waterings.filter(w => w.nome !== this.parentElement.id);
+          localStorage.setItem('waterings', JSON.stringify(waterings));
+          this.parentElement.remove();
+        });
+
+        document.querySelector('.watering-list').appendChild(novoRegador);
+      }
+      else {
+        alert('Por favor, insira um nome para o regador.')
+      }
+      inputField.value = ''
+      modal.classList.add('hidden')
+    })
+
+    cancelButton.addEventListener('click', function () {
+      inputField.value = ''
+      modal.classList.add('hidden')
+    })
+  }
 }
 
 
@@ -386,49 +402,49 @@ function watering() {
 // Watering System
 //---------------------------------
 
-function wateringSystem(){
-  document.getElementById("watering-ai").addEventListener('change', function() {
+function wateringSystem() {
+  document.getElementById("watering-ai").addEventListener('change', function () {
     if (this.checked) {
       document.getElementById("hidden-funcionality").style.display = "none";
     }
-    else{
+    else {
       document.getElementById("hidden-funcionality").style.display = "block";
     }
   });
 
   const container = document.getElementById('regadores-checkbox-list');
-container.innerHTML = '';
-let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-waterings.forEach(water => {
+  container.innerHTML = '';
+  let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+  waterings.forEach(water => {
     const label = document.createElement('label');
     label.style.display = 'block';
     label.innerHTML = `<input type="checkbox" name="regadores" value="${water.name}"> ${water.name}`;
     container.appendChild(label);
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-  const input = document.getElementById('watering-days-input');
-  const dropdown = document.getElementById('watering-days-dropdown');
-  if (!input || !dropdown) return;
-
-  input.addEventListener('click', function(e) {
-    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-    e.stopPropagation();
   });
 
-  dropdown.querySelectorAll('input[type=checkbox]').forEach(cb => {
-    cb.addEventListener('change', function() {
-      const selected = Array.from(dropdown.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
-      input.value = selected.join(', ');
+  document.addEventListener('DOMContentLoaded', function () {
+    const input = document.getElementById('watering-days-input');
+    const dropdown = document.getElementById('watering-days-dropdown');
+    if (!input || !dropdown) return;
+
+    input.addEventListener('click', function (e) {
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+      e.stopPropagation();
+    });
+
+    dropdown.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.addEventListener('change', function () {
+        const selected = Array.from(dropdown.querySelectorAll('input[type=checkbox]:checked')).map(cb => cb.value);
+        input.value = selected.join(', ');
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!input.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.style.display = 'none';
+      }
     });
   });
-
-  document.addEventListener('click', function(event) {
-    if (!input.contains(event.target) && !dropdown.contains(event.target)) {
-      dropdown.style.display = 'none';
-    }
-  });
-});
 }
 
 //--------------------------------
@@ -502,7 +518,7 @@ function drawChart() {
 
 function reports() {
   const searchBtn = document.getElementById('btn-search')
-  
+
   if (searchBtn) {
     searchBtn.addEventListener('click', function (event) {
       event.preventDefault() // Previne o envio do formulário
