@@ -513,6 +513,25 @@ hr {
 /* Daltonic Mode
 /* ================================================== */
 
+#btn-daltonic-mode {
+  background-color: var(--sageone);
+  width: 70px;
+  height: 70px;
+  font-weight: bold;
+  font-size: 150%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin-left: 15px; /* igual ao espaçamento do btn-home se necessário */
+}
+
+#btn-daltonic-mode i {
+  font-size: 2rem; /* igual ao ícone do btn-home */
+  color: #000;
+}
+
 body.daltonic-mode {
   --greenone: #00429d;
   --greentwo: #73d055;
