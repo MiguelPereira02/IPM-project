@@ -7,6 +7,9 @@
   --greentwo: #73946b;
   --greenthree: #9ebc8a;
   --sageone: #d2d0a0;
+
+  --good: #44bb15;
+  --bad: #e53935;
 }
 
 /* ================================================== */
@@ -186,17 +189,27 @@ button:hover {
   overflow-y: auto;
 }
 
-.list .list-items .list-item .btn {
-  width: 100%;
-}
-
-.list .list-items .list-item .magic-item {
+.list .list-items .list-item {
   display: flex;
   flex-direction: row;
-  gap: 5px;
 }
 
-.list .list-items .list-item .uc {
+.list .list-items .list-item .btn {
+  flex: 1;
+}
+
+.list .list-items .list-item .item-decorator {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 10px;
+}
+
+.list .list-items .list-item .item-decorator .btn {
+  flex: 1;
+}
+
+.list .list-items .list-item .item-decorator .uc {
   width: 20px;
   height: auto;
 }
@@ -339,9 +352,33 @@ hr {
   z-index: 1000;
 }
 
+.toast {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  z-index: 1010;
+}
+
+.good {
+  background: var(--good);
+}
+
+.bad {
+  background: var(--bad);  
+}
+
+.warn {
+
+}
+
 .hidden {
   display: none;
 }
+
 /* ================================================== */
 /* App
 /* ================================================== */
@@ -391,6 +428,15 @@ hr {
   overflow: hidden;
   background-color: var(--greentwo);
   padding: 10px;
+}
+
+.outer-main {
+  position: relative; /* Ensure .main is the positioning context */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--greentwo);
 }
 
 /* Footer */

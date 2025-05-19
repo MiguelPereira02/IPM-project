@@ -1,14 +1,12 @@
+// GLOBAL VARIABLEs
 let currentPage = null
+let homeEdit = false
 
 window.onload = (event) => {
   loadContentIntoDiv('home/home.html', '.main')
-  localStorage.removeItem('history')
-  currentPage = null;
 
   document.getElementById('btn-home').addEventListener('click', (e) => {
     loadContentIntoDiv('home/home.html', '.main')
-    localStorage.removeItem('history')
-    currentPage = null
   })
 
   document.getElementById("nav-back").addEventListener('click', (e) => {
@@ -28,6 +26,7 @@ window.onload = (event) => {
 
 function goback() {
   const history = localStorage.getItem('history')
+  
   if (history) {
     const historyArray = history.split(',')
     const lastPage = historyArray.pop()
@@ -57,32 +56,22 @@ function loadContentIntoDiv(url, targetSelector, update) {
       if (targetDiv) {
         targetDiv.innerHTML = html + `
         <div id="overlay" class="hidden"></div>
-        <div id="popup" class="modal hidden"></div>
-        `
-      }
+        <div id="popup" class="modal hidden"></div>`
 
-      if (!update === true) {
-        if (currentPage != null) {
-          const history = localStorage.getItem('history')
-          const historyArray = history ? history.split(',') : []
-          historyArray.push(currentPage)
-          localStorage.setItem('history', historyArray.join(','))
-        }
-
-        currentPage = url
-      }
-
-      if (url == "home/home.html") {
-        document.getElementById('nav-back').classList.add('hidden')
-      } else {
-        document.getElementById('nav-back').classList.remove('hidden')
+        document.getElementById('overlay').addEventListener('click', () => {
+          const modal = document.getElementById('popup')
+          const overlay = document.getElementById('overlay')
+          modal.classList.add('hidden')
+          overlay.classList.add('hidden')
+        })
       }
 
       switch (url) {
         case "home/home.html":
           home()
           localStorage.removeItem('history')
-          changeNavegation("Parques")
+          currentPage = null;
+          changeNavegation("Painel")
           break
         case "home/editpark.html":
           editPark()
@@ -108,7 +97,23 @@ function loadContentIntoDiv(url, targetSelector, update) {
         case "features/watering_system.html":
           getAllWateringSys()
           break
-        
+      }
+
+      if (!update === true) {
+        if (currentPage != null) {
+          const history = localStorage.getItem('history')
+          const historyArray = history ? history.split(',') : []
+          historyArray.push(currentPage)
+          localStorage.setItem('history', historyArray.join(','))
+        }
+
+        currentPage = url
+      }
+
+      if (url == "home/home.html") {
+        document.getElementById('nav-back').classList.add('hidden')
+      } else {
+        document.getElementById('nav-back').classList.remove('hidden')
       }
     })
     .catch(error => {
@@ -152,64 +157,44 @@ function getContent(url) {
     })
 }
 
-
+function toast(str, strColor) {
+  const outerMain = document.getElementById('outer-main')
+  
+  if (outerMain) {
+    const toastElem = document.createElement('div');
+    toastElem.className = 'toast';
+    toastElem.id = 'toast';
+    outerMain.appendChild(toastElem);
+  
+    if (toastElem) {
+      toastElem.textContent = str
+      toastElem.classList.remove('hidden');
+      toastElem.classList.add(strColor)
+      setTimeout(() => {
+        toastElem.classList.add('hidden');
+        toastElem.textContent = '';
+        
+        outerMain.removeChild(document.getElementById('toast'))
+      }, 2500);    
+    }
+  }
+}
 
 //--------------------------------
 // Features
 //---------------------------------
 
 function features() {
-  document.getElementById('edtPark').addEventListener('click', (event) => {
-    loadContentIntoDiv('home/editpark.html', '.main', true)
-  })
 
-  document.getElementById('remPark').addEventListener('click', (event) => {
-    let modal = document.getElementById('popup')
-    const overlay = document.getElementById('overlay')
-    modal.classList.remove('hidden')
-    overlay.classList.remove('hidden')
-
-    let parkName = localStorage.getItem('selectedPark')
-
-    modal.innerHTML = `
-    <div class="modal-content">
-      <p>Desejas remover o parque: ${parkName}</p>
-      <div class="modal-buttons">
-        <button class="btn btn-rem" id="btn-yes">Yes</button>
-        <button class="btn" id="btn-no">No</button>
-      </div>
-    </div>
-    `
-
-    document.getElementById('btn-yes').addEventListener('click', (event) => {
-      let parks = JSON.parse(localStorage.getItem('parks')) || []
-      parks = parks.filter(park => park.name !== parkName)
-      localStorage.setItem('parks', JSON.stringify(parks))
-      localStorage.removeItem('selectedPark')
-
-      modal.classList.add('hidden')
-      overlay.classList.add('hidden')
-
-      goback()
-    })
-
-    document.getElementById('btn-no').addEventListener('click', (event) => {
-      modal.classList.add('hidden')
-      overlay.classList.add('hidden')
-    })
-  })
-
-  document.getElementById('overlay').addEventListener('click', () => {
-    const modal = document.getElementById('popup')
-    const overlay = document.getElementById('overlay')
-    modal.classList.add('hidden')
-    overlay.classList.add('hidden')
-  })
 }
 
 //--------------------------------
 // Home
 //---------------------------------
+
+function activateModal(html) {
+  
+}
 
 function home() {
   const parks = JSON.parse(localStorage.getItem('parks')) || []
@@ -223,11 +208,79 @@ function home() {
 
     document.getElementById("list-empty").classList.add('hidden')
 
+    // ...existing code...
     listItemsDiv.innerHTML = parks.map(park => `
       <div class="list-item">
-        <button class="btn">${park.name}</button>
+        <div class="item-decorator">
+          <div class="uc" style="background-color:${park.color}"></div>
+          <button class="btn">${park.name}</button>
+          <button class="btn-rem btn-cntrls remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn-edt btn-cntrls edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
+        </div>
       </div>
     `).join('')
+
+    document.querySelectorAll('.edtPark').forEach(btn => {
+      let parkname = btn.getAttribute("parkname")
+
+      btn.addEventListener('click', (event) => {
+        localStorage.setItem("selectedPark", parkname)
+        loadContentIntoDiv('home/editpark.html', '.main')
+      })
+    })
+
+    document.querySelectorAll('.remPark').forEach(btn => {
+      let parkname = btn.getAttribute("parkname")
+
+      btn.addEventListener('click', (event) => {
+        localStorage.setItem("selectedPark", parkname)
+        
+        let parkName = localStorage.getItem("selectedPark")
+
+        let modal = document.getElementById('popup')
+        const overlay = document.getElementById('overlay')
+        modal.classList.remove('hidden')
+        overlay.classList.remove('hidden')
+
+        modal.innerHTML = `
+        <div class="modal-content">
+          <p>Desejas remover o parque: ${parkName}</p>
+          <div class="modal-buttons">
+            <button class="btn btn-rem" id="btn-yes">Yes</button>
+            <button class="btn" id="btn-no">No</button>
+          </div>
+        </div>
+        `
+
+        document.getElementById('btn-yes').addEventListener('click', (event) => {
+          let parks = JSON.parse(localStorage.getItem('parks')) || []
+          parks = parks.filter(park => park.name !== parkName)
+          localStorage.setItem('parks', JSON.stringify(parks))
+          localStorage.removeItem('selectedPark')
+
+          modal.classList.add('hidden')
+          overlay.classList.add('hidden')
+          
+          loadContentIntoDiv("home/home.html", ".main")
+
+          toast("Parque removido com sucesso", "good")
+        })
+
+        document.getElementById('btn-no').addEventListener('click', (event) => {
+          modal.classList.add('hidden')
+          overlay.classList.add('hidden')
+        })
+      })
+    })
+
+    document.getElementById("edtParks").addEventListener("click", () => {
+      homeEdit = !homeEdit
+
+      document.querySelectorAll('.remPark, .edtPark').forEach(btn => {
+        btn.classList.toggle('hidden');
+      });
+    })
+// ...existing code...
 
     listItemsDiv.querySelectorAll('.btn').forEach(button => {
       button.addEventListener('click', () => {
@@ -247,6 +300,9 @@ function home() {
 //---------------------------------
 
 function editPark() {
+  let title = "Editar Parque: " + localStorage.getItem("selectedPark")
+  document.getElementById("title").innerHTML = title;
+
   document.getElementById('btn-ccl').addEventListener('click', (event) => {
     event.preventDefault()
 
@@ -269,16 +325,14 @@ function editPark() {
           return {
             name: parkName,
             latitude: parkAltitude,
-            longitude: parkLongitude
+            longitude: parkLongitude,
+            color: park.color
           };
         }
         return park;
       });
 
       localStorage.setItem('parks', JSON.stringify(parks));
-      localStorage.setItem('selectedPark', parkName);
-
-      /* TODO go back to the last page */
 
       goback()
       changeNavegation("Parque: " + parkName)
@@ -294,7 +348,7 @@ function addPark() {
   document.getElementById('btn-ccl').addEventListener('click', (event) => {
     event.preventDefault()
 
-    loadContentIntoDiv('home/home.html', '.main')
+    goback()
   })
 
   document.getElementById('btn-add').addEventListener('click', (event) => {
@@ -305,23 +359,28 @@ function addPark() {
     const parkLongitude = document.getElementById('park-longitude').value.trim()
 
     if (parkName && parkAltitude && parkLongitude) {
+      const color = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+
       const park = {
         name: parkName,
         latitude: parkAltitude,
         longitude: parkLongitude,
+        color: color,
       }
 
       let parks = JSON.parse(localStorage.getItem('parks')) || []
 
       if (parks.some(park => park.name === parkName)) {
-        alert('Park with this name already exists!')
+        toast(`Parque com nome: ${park.name} já existe!`, "bad")
         return
       }
 
       parks.push(park)
       localStorage.setItem('parks', JSON.stringify(parks))
 
-      loadContentIntoDiv('home/home.html', '.main')
+      toast("Parque adicionado", "good")
+
+      goback()
     }
   })
 }
@@ -343,7 +402,7 @@ function watering() {
       </button>
     `).join('');
 
-    
+
     document.querySelectorAll('.btn-remove').forEach(btn => {
       btn.addEventListener('click', function () {
         const regadorId = this.id;
@@ -359,7 +418,7 @@ function watering() {
         modal.classList.remove('hidden');
         overlay.classList.remove('hidden');
 
-        
+
         document.querySelector('.btn-rem-watering').addEventListener('click', function () {
           let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
           waterings = waterings.filter(w => w.name !== regadorId);
@@ -369,7 +428,7 @@ function watering() {
           watering();
         });
 
-   
+
         document.getElementById('btn-no').addEventListener('click', function () {
           modal.classList.add('hidden');
           overlay.classList.add('hidden');
@@ -377,7 +436,7 @@ function watering() {
       });
     });
 
-    
+
     const btnAdd = document.querySelector('.btn-min-add');
     if (btnAdd) {
       btnAdd.onclick = function () {
@@ -394,7 +453,7 @@ function watering() {
         modal.classList.remove('hidden');
         overlay.classList.remove('hidden');
 
-        
+
         document.querySelector('.btn-add-watering').addEventListener('click', function () {
           const regadorNome = document.getElementById('watering-name').value.trim();
           let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
@@ -411,10 +470,10 @@ function watering() {
           } else {
             alert('Por favor, insira um nome para o regador.');
           }
-          watering(); 
+          watering();
         });
 
-      
+
         document.getElementById('btn-no').addEventListener('click', function () {
           modal.classList.add('hidden');
           overlay.classList.add('hidden');
@@ -448,22 +507,22 @@ function wateringSystem() {
     container.appendChild(label);
   });
 
-document.getElementById('confirm').addEventListener('click', () => {
-  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
-  const newWateringSys = {
-    name: document.getElementById('watering-name').value.trim(),
-    date: document.getElementById('watering-date').value,
-    wateringAI: document.getElementById('watering-ai').checked,
-  }
-  wateringSys.push(newWateringSys);
-  localStorage.setItem('wateringSys', JSON.stringify(wateringSys));
-});
+  document.getElementById('confirm').addEventListener('click', () => {
+    let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
+    const newWateringSys = {
+      name: document.getElementById('watering-name').value.trim(),
+      date: document.getElementById('watering-date').value,
+      wateringAI: document.getElementById('watering-ai').checked,
+    }
+    wateringSys.push(newWateringSys);
+    localStorage.setItem('wateringSys', JSON.stringify(wateringSys));
+  });
 }
 
 function getAllWateringSys() {
   let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
   const listItemsWatering = document.querySelector('.system-list');
-  if (wateringSys.length ===  0) {
+  if (wateringSys.length === 0) {
     listItemsWatering.innerHTML = '<p>Nenhuma rega programada.</p>';
     return;
   }
@@ -476,11 +535,11 @@ function getAllWateringSys() {
     </div>
   `).join('');
 
-  document.querySelectorAll('.btn').forEach(button => { 
+  document.querySelectorAll('.btn').forEach(button => {
     let modal = document.getElementById('popup')
     const overlay = document.getElementById('overlay')
     button.addEventListener('click', function () {
-      const wateringSysName = this.id; 
+      const wateringSysName = this.id;
       modal.innerHTML = `
         <div class="modal-content">
           <p>Desejas remover a programação de rega: ${wateringSysName}?</p>
@@ -493,23 +552,23 @@ function getAllWateringSys() {
       modal.classList.remove('hidden')
       overlay.classList.remove('hidden')
 
-      document.getElementById('btn-yes').onclick = function() {
+      document.getElementById('btn-yes').onclick = function () {
         let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
         wateringSys = wateringSys.filter(w => w.name !== wateringSysName);
         localStorage.setItem('wateringSys', JSON.stringify(wateringSys));
         modal.classList.add('hidden');
         overlay.classList.add('hidden');
-        getAllWateringSys(); 
+        getAllWateringSys();
       };
 
-      document.getElementById('btn-no').onclick = function() {
+      document.getElementById('btn-no').onclick = function () {
         modal.classList.add('hidden');
         overlay.classList.add('hidden');
       };
     });
-});
+  });
 }
-  
+
 
 //--------------------------------
 // Humidity
