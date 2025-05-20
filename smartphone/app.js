@@ -217,7 +217,7 @@ function home() {
       <div class="list-item">
         <div class="item-decorator">
         <div class="uc" style="background-color:${park.color}"></div>
-        <button class="btn" style="font-size:0.95em">${displayName}</button>
+        <button class="btn" style="font-size: 100%">${displayName}</button>
         <button class="btn-rem btn-cntrls remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
         <button class="btn-edt btn-cntrls edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
         </div>
