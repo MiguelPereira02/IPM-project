@@ -97,6 +97,9 @@ function loadContentIntoDiv(url, targetSelector, update) {
         case "features/watering_system.html":
           getAllWateringSys()
           break
+        case "features/meteorology.html":
+          meteorology()
+          break
       }
 
       if (!update === true) {
@@ -285,8 +288,7 @@ function home() {
         btn.classList.toggle('hidden');
       });
     })
-// ...existing code...
-
+    
     listItemsDiv.querySelectorAll('.btn').forEach(button => {
       button.addEventListener('click', () => {
         const parkName = button.textContent.trim()
@@ -789,3 +791,93 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+//--------------------------------
+// Meteorology
+//---------------------------------
+
+function meteorology() {
+  const btn = document.getElementById("dropdownBtn");
+  const menu = document.getElementById("dropdownMenu");
+  const meteoChart = document.getElementById("meteoChart");
+  const diasSemana = [
+    "Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira",
+    "Quinta-feira", "Sexta-feira", "Sábado"
+  ];
+
+  // Dados genéricos para 7 dias (podes adaptar)
+  const meteoData = [
+    { dia: "Domingo", icon: "01d", descricao: "Céu limpo", temp: 22, precipitacao: 20, humidade: 60 },
+    { dia: "Segunda-feira", icon: "02d", descricao: "Poucas nuvens", temp: 24, precipitacao: 10, humidade: 55 },
+    { dia: "Terça-feira", icon: "09d", descricao: "Chuva", temp: 21, precipitacao: 30, humidade: 65 },
+    { dia: "Quarta-feira", icon: "10d", descricao: "Chuva moderada", temp: 19, precipitacao: 50, humidade: 80 },
+    { dia: "Quinta-feira", icon: "03d", descricao: "Nuvens dispersas", temp: 23, precipitacao: 5, humidade: 50 },
+    { dia: "Sexta-feira", icon: "11d", descricao: "Trovoada", temp: 25, precipitacao: 60, humidade: 90 },
+    { dia: "Sábado", icon: "13d", descricao: "Neve", temp: 20, precipitacao: 30, humidade: 70 }
+  ];
+
+  function gerarOpcoesDias() {
+    const hoje = new Date();
+    const diaAtual = hoje.getDay();
+    const opcoes = [];
+    for (let i = 0; i < 7; i++) {
+      const diaIndex = (diaAtual + i) % 7;
+      opcoes.push(diasSemana[diaIndex]);
+    }
+    return opcoes;
+  }
+
+  function preencherMenu() {
+    const opcoes = gerarOpcoesDias();
+    menu.innerHTML = "";
+    opcoes.forEach((opcao, idx) => {
+      const item = document.createElement("div");
+      item.textContent = opcao;
+      item.onclick = () => {
+        btn.textContent = opcao;
+        menu.classList.remove("show");
+        mostrarClima(idx);
+      };
+      menu.appendChild(item);
+    });
+  }
+
+  btn.addEventListener("click", () => {
+    preencherMenu();
+    menu.classList.toggle("show");
+  });
+
+  window.addEventListener("click", (e) => {
+    if (!e.target.matches('#dropdownBtn')) {
+      menu.classList.remove("show");
+    }
+  });
+
+  function mostrarClima(idx) {
+    const dia = gerarOpcoesDias()[idx];
+    const dadosDia = meteoData[idx];
+    meteoChart.innerHTML = `
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <img src="https://openweathermap.org/img/wn/${dadosDia.icon}@4x.png" alt="${dadosDia.descricao}" style="width:100px; height:100px;">
+        <h2 style="margin:0;">${dadosDia.temp}°C</h2>
+        <div>${dadosDia.descricao}</div>
+        <div>Precipitação: ${dadosDia.precipitacao}%</div>
+        <div>Humidade: ${dadosDia.humidade}%</div>
+      </div>
+    `;
+  }
+
+  // Mostra o clima do dia atual ao carregar
+  mostrarClima(0);
+
+  // Evento para o botão de adicionar regador
+  setTimeout(() => {
+    const btnAddWatering = document.getElementById('btn-add-watering');
+    if (btnAddWatering) {
+      btnAddWatering.addEventListener('click', () => {
+        loadContentIntoDiv('features/watering.html', '.main');
+        changeNavegation("Regadores");
+      });
+    }
+  }, 0);
+}

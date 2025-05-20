@@ -615,3 +615,73 @@ body.daltonic-mode .btn:hover {
   background-color: var(--greenthree);
   color: var(--text-color);
 }
+
+/* ================================================== */
+/* Meteorology
+/* ================================================== */
+
+.meteorology-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+/* ================================================== */
+/* Meteorology Dropdown
+/* ================================================== */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.dropdown-button {
+  width: 100%;
+  background-color: var(--sageone);
+  color: #000;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dropdown-button:hover,
+.dropdown-button:focus {
+  background-color: var(--greenthree);
+  color: #fff;
+  outline: none;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  z-index: 10;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+.dropdown-content div {
+  padding: 12px 20px;
+  cursor: pointer;
+  background: #fff;
+  color: #000;
+}
+
+.dropdown-content div:hover {
+  background-color: var(--greenthree);
+  color: #fff;
+}
+
+.dropdown .show {
+  display: block;
+}
