@@ -208,17 +208,22 @@ function home() {
 
     document.getElementById("list-empty").classList.add('hidden')
 
-    // ...existing code...
-    listItemsDiv.innerHTML = parks.map(park => `
+    listItemsDiv.innerHTML = parks.map(park => {
+      let displayName = park.name;
+      if (displayName.length > 16) {
+      displayName = displayName.substring(0, 12) + '...';
+      }
+      return `
       <div class="list-item">
         <div class="item-decorator">
-          <div class="uc" style="background-color:${park.color}"></div>
-          <button class="btn">${park.name}</button>
-          <button class="btn-rem btn-cntrls remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
-          <button class="btn-edt btn-cntrls edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
+        <div class="uc" style="background-color:${park.color}"></div>
+        <button class="btn" style="font-size:0.95em">${displayName}</button>
+        <button class="btn-rem btn-cntrls remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
+        <button class="btn-edt btn-cntrls edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
         </div>
       </div>
-    `).join('')
+      `;
+    }).join('');
 
     document.querySelectorAll('.edtPark').forEach(btn => {
       let parkname = btn.getAttribute("parkname")
@@ -303,6 +308,16 @@ function editPark() {
   let title = "Editar Parque: " + localStorage.getItem("selectedPark")
   document.getElementById("title").innerHTML = title;
 
+  let parks = JSON.parse(localStorage.getItem('parks')) || [];
+  let selectedPark = localStorage.getItem('selectedPark');
+  let park = parks.find(p => p.name === selectedPark);
+
+  if (park) {
+    document.getElementById('park-name').value = park.name;
+    document.getElementById('park-latitude').value = park.latitude;
+    document.getElementById('park-longitude').value = park.longitude;
+  }
+
   document.getElementById('btn-ccl').addEventListener('click', (event) => {
     event.preventDefault()
 
@@ -320,6 +335,33 @@ function editPark() {
       let parks = JSON.parse(localStorage.getItem('parks')) || [];
       let selectedPark = localStorage.getItem('selectedPark');
 
+      if (park.latitude > 90) {
+        toast("Latitude tem que ser menor que 90", "bad")
+        return
+      }
+
+      if (park.latitude < -90) {
+        toast("Latitude tem que ser maior que -90", "bad")
+        return
+      }
+
+      if (park.longitude > 180) {
+        toast("Latitude tem que ser menor que 180", "bad")
+        return
+      }
+
+      if (park.longitude < -180) {
+        toast("Longitude tem que ser maior que -180", "bad")
+        return
+      }
+
+      if (parkName != selectedPark) {
+        if (parks.some(park => park.name === parkName)) {
+          toast(`Longitude com nome: ${park.name} já existe!`, "bad")
+          return
+        }
+      }
+
       parks = parks.map(park => {
         if (park.name === selectedPark) {
           return {
@@ -329,6 +371,7 @@ function editPark() {
             color: park.color
           };
         }
+
         return park;
       });
 
@@ -336,6 +379,21 @@ function editPark() {
 
       goback()
       changeNavegation("Parque: " + parkName)
+    } else {
+      if (parkName === "") {
+        toast("Falta: Nome", "bad")
+        return
+      }
+
+      if (parkAltitude === "") {
+        toast("Falta: Latitude", "bad")
+        return
+      }
+
+      if (parkLongitude === "") {
+        toast("Falta: Longitude", "bad")
+        return
+      }
     }
   })
 }
@@ -369,9 +427,29 @@ function addPark() {
       }
 
       let parks = JSON.parse(localStorage.getItem('parks')) || []
+      
+      if (park.latitude > 90) {
+        toast("Latitude tem que ser menor que 90", "bad")
+        return
+      }
+
+      if (park.latitude < -90) {
+        toast("Latitude tem que ser maior que -90", "bad")
+        return
+      }
+
+      if (park.longitude > 180) {
+        toast("Latitude tem que ser menor que 180", "bad")
+        return
+      }
+
+      if (park.longitude < -180) {
+        toast("Longitude tem que ser maior que -180", "bad")
+        return
+      }
 
       if (parks.some(park => park.name === parkName)) {
-        toast(`Parque com nome: ${park.name} já existe!`, "bad")
+        toast(`Longitude com nome: ${park.name} já existe!`, "bad")
         return
       }
 
@@ -381,8 +459,27 @@ function addPark() {
       toast("Parque adicionado", "good")
 
       goback()
+    } else {
+      if (parkName === "") {
+        toast("Falta: Nome", "bad")
+        return
+      }
+
+      if (parkAltitude === "") {
+        toast("Falta: Latitude", "bad")
+        return
+      }
+
+      if (parkLongitude === "") {
+        toast("Falta: Longitude", "bad")
+        return
+      }
     }
   })
+}
+
+function badInput(str) {
+
 }
 
 //--------------------------------
