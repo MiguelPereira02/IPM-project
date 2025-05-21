@@ -511,11 +511,16 @@ function watering() {
 
   if (listItemsWatering) {
     let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-    listItemsWatering.innerHTML = waterings.map(water => `
-      <button class="btn"> <h4>${water.name}</h4> </button>
-        <button class="btn-rem btn-cntrls remWatering hidden" id="${water.name}"><i class="fa-solid fa-trash"></i></button>
-        <button class="btn-edt btn-cntrls changeWatering hidden" id="${water.name}"><i class="fa-solid fa-pencil"></i></button>
-    `).join('');
+    const selectedPark = localStorage.getItem('selectedPark');
+    listItemsWatering.innerHTML = waterings
+      .filter(water => water.parkName === selectedPark)
+      .map(water => `
+        <div class="watering">
+          <button class="btn"> <h4>${water.name}</h4> </button>
+          <button class="btn-rem btn-cntrls remWatering hidden" id="${water.name}"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn-edt btn-cntrls changeWatering hidden" id="${water.name}"><i class="fa-solid fa-pencil"></i></button>
+        </div>
+      `).join('');
 
   const edtWateringBtn = document.getElementById('edtWatering');
     if (edtWateringBtn) {
@@ -540,10 +545,11 @@ function watering() {
         `;
         modal.classList.remove('hidden');
         overlay.classList.remove('hidden');
+
         document.getElementById('changeWatering').addEventListener('click', function () {
           const regadorNome = document.getElementById('watering-name').value.trim();
           let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
-          if (waterings.some(w => w.name === regadorNome) && !(regadorNome === regadorId)) {
+          if (waterings.some(w => w.name === regadorNome) && !(regadorNome === regadorId) && w.parkName == localStorage.getItem('selectedPark')) {
             toast('Já existe um regador com esse nome!', "bad");
             document.getElementById('watering-name').value = '';
           } else if (regadorNome) { 
@@ -626,11 +632,11 @@ function watering() {
           const regadorNome = document.getElementById('watering-name').value.trim();
           let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
 
-          if (waterings.some(w => w.name === regadorNome)) {
+          if (waterings.some(w => w.name === regadorNome && w.parkName == localStorage.getItem('selectedPark'))) {
             toast('Já existe um regador com esse nome!', "bad");
             document.getElementById('watering-name').value = '';
           } else if (regadorNome) {
-            const watering = { name: regadorNome };
+            const watering = { name: regadorNome, parkName: localStorage.getItem('selectedPark') };
             waterings.push(watering);
             localStorage.setItem('waterings', JSON.stringify(waterings));
             modal.classList.add('hidden');
@@ -648,8 +654,7 @@ function watering() {
         });
       }
     }
-  }
-}
+  }};
 
 //--------------------------------
 // Watering System
@@ -660,7 +665,7 @@ function wateringSystem() {
   let editData = null;
   if (editName) {
     let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
-    editData = wateringSys.find(w => w.name === editName);
+    editData = wateringSys.find(w => w.name === editName && w.parkName === localStorage.getItem('selectedPark'));
     localStorage.removeItem('editWateringSys');
   }
 
@@ -674,7 +679,7 @@ function wateringSystem() {
   const container = document.getElementById('regadores-checkbox-list');
   if (container) {
     container.innerHTML = '';
-    const waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+    const waterings = (JSON.parse(localStorage.getItem('waterings')) || []).filter(w => w.parkName === localStorage.getItem("selectedPark"));
     waterings.forEach(water => {
       const label = document.createElement('label');
       label.style.display = 'block';
@@ -683,7 +688,6 @@ function wateringSystem() {
     });
   }
 
-  
   if (editData) {
     document.getElementById('watering-name').value = editData.name || '';
     document.getElementById('watering-date').value = editData.date || '';
@@ -707,52 +711,60 @@ function wateringSystem() {
       const systemHourEnd = document.getElementById('watering-end').value;
       const systemWateringAI = document.getElementById('watering-ai').checked;
       const selectedWaterings = Array.from(document.querySelectorAll('input[name="regadores"]:checked')).map(input => input.value);
+      const parkName = localStorage.getItem('selectedPark');
 
       if (!systemName) return toast("Falta: Nome do sistema de rega", "bad");
       if (!systemDate) return toast("Falta: Data do sistema de rega", "bad");
       const hoje = new Date();
       const dataSelecionada = new Date(systemDate);
-      if (dataSelecionada < hoje) {return toast("A data tem de ser igual ou posterior à data atual", "bad");}
+      if (dataSelecionada < hoje) { return toast("A data tem de ser igual ou posterior à data atual", "bad"); }
       if (!systemHourStart && !systemWateringAI) return toast("Falta: Hora de início do sistema de rega", "bad");
       if (!systemHourEnd && !systemWateringAI) return toast("Falta: Hora de fim do sistema de rega", "bad");
       if (selectedWaterings.length === 0 && !systemWateringAI) return toast("Falta: Selecionar regadores", "bad");
-       
-        if (wateringSys.some(w => w.name === systemName && w.name !== editData.name)) {
-          toast('Já existe um sistema de rega com esse nome!', "bad");
-          document.getElementById('watering-name').value = '';
-          return;
-        }
+
+      // Só verifica nomes duplicados dentro do mesmo parque
+      if (
+        wateringSys.some(w =>
+          w.name === systemName &&
+          w.parkName === parkName &&
+          (!editData || w.name !== editData.name)
+        )
+      ) {
+        toast('Já existe um sistema de rega com esse nome neste parque!', "bad");
+        document.getElementById('watering-name').value = '';
+        return;
+      }
 
       if (systemHourStart > systemHourEnd) return toast("Hora de início não pode ser maior que a hora de fim", "bad");
 
       if (editData) {
-      
         wateringSys = wateringSys.map(w => {
-          if (w.name === editData.name) {
+          if (w.name === editData.name && w.parkName === parkName) {
             return {
               name: systemName,
               waterings: selectedWaterings,
               dateStart: systemHourStart,
               dateEnd: systemHourEnd,
               wateringAI: systemWateringAI,
-              date: systemDate
+              date: systemDate,
+              parkName: parkName
             };
           }
           return w;
         });
         toast("Sistema de rega editado com sucesso!", "good");
       } else {
-      
         const newWateringSys = {
           name: systemName,
           waterings: selectedWaterings,
           dateStart: systemHourStart,
           dateEnd: systemHourEnd,
           wateringAI: systemWateringAI,
-          date: systemDate
+          date: systemDate,
+          parkName: parkName
         };
         wateringSys.push(newWateringSys);
-        toast("Sistema de rega adicionado!", "good");
+        toast("Sistema de rega adicionado com sucesso!", "good");
       }
       localStorage.setItem('wateringSys', JSON.stringify(wateringSys));
       loadContentIntoDiv('features/watering_system.html', '.main');
@@ -761,10 +773,16 @@ function wateringSystem() {
 }
 
 function getAllWateringSys() {
+  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')).filter(w=> w.parkName === localStorage.getItem("selectedPark")) || [];
   const btnAdd = document.getElementById('addWatering_system');
   if (btnAdd) {
     btnAdd.onclick = function () {
-      loadContentIntoDiv('features/addWatering_system.html', '.main');
+      if(wateringSys.length === 0){
+        toast("É preciso adicionar um regador antes do sistema de rega.", "bad");
+      }
+      else{
+        loadContentIntoDiv('features/addWatering_system.html', '.main');
+      }
     };
   }
 
@@ -784,7 +802,7 @@ function getAllWateringSys() {
     };
   }
 
-  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')) || [];
+  
   const listItemsWatering = document.querySelector('.system-list');
   if (!listItemsWatering) return;
   if (wateringSys.length === 0) {
@@ -991,7 +1009,6 @@ function meteorology() {
     "Quinta-feira", "Sexta-feira", "Sábado"
   ];
 
-  // Dados genéricos para 7 dias (podes adaptar)
   const meteoData = [
     { dia: "Domingo", icon: "01d", descricao: "Céu limpo", temp: 22, precipitacao: 20, humidade: 60 },
     { dia: "Segunda-feira", icon: "02d", descricao: "Poucas nuvens", temp: 24, precipitacao: 10, humidade: 55 },
@@ -1053,17 +1070,28 @@ function meteorology() {
     `;
   }
 
-  // Mostra o clima do dia atual ao carregar
   mostrarClima(0);
 
-  // Evento para o botão de adicionar regador
   setTimeout(() => {
     const btnAddWatering = document.getElementById('btn-add-watering');
     if (btnAddWatering) {
       btnAddWatering.addEventListener('click', () => {
-        loadContentIntoDiv('features/watering.html', '.main');
-        changeNavegation("Regadores");
+        loadContentIntoDiv('features/watering_system.html', '.main');
+        changeNavegation(" Parque: "+localStorage.getItem("selectedPark"));
       });
     }
   }, 0);
 }
+
+//--------------------------------
+// Help
+//---------------------------------
+
+document.getElementById('btn-help').addEventListener('click', (e) => {
+  if (currentPage === 'features/help.html') {
+    goback();
+  } else {
+    loadContentIntoDiv('features/help.html', '.main');
+    changeNavegation("Ajuda");
+  }
+});
