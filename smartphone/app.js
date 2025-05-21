@@ -71,7 +71,7 @@ function loadContentIntoDiv(url, targetSelector, update) {
           home()
           localStorage.removeItem('history')
           currentPage = null;
-          changeNavegation("Painel")
+          changeNavegation("ParkUs")
           break
         case "home/editpark.html":
           editPark()
@@ -219,10 +219,10 @@ function home() {
       return `
       <div class="list-item">
         <div class="item-decorator">
-        <div class="uc" style="background-color:${park.color}"></div>
-        <button class="btn" style="font-size: 100%">${displayName}</button>
-        <button class="btn-min btn-rem remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
-        <button class="btn-min btn-edt edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
+          <div class="uc" style="background-color:${park.color}"></div>
+          <button class="btn" style="font-size: 100%; border: 2px solid ${park.color}; border-radius: 8px;">${displayName}</button>
+          <button class="btn-min btn-rem remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn-min btn-edt edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
         </div>
       </div>
       `;
@@ -318,7 +318,15 @@ function editPark() {
     document.getElementById('park-name').value = park.name;
     document.getElementById('park-latitude').value = park.latitude;
     document.getElementById('park-longitude').value = park.longitude;
+    document.getElementById('park-color').value = park.color;
   }
+
+  document.getElementById('get-loc').addEventListener('click', (event) => {
+    event.preventDefault()
+
+    document.getElementById('park-latitude').value = (Math.random() * 180 - 90).toFixed(6);
+    document.getElementById('park-longitude').value = (Math.random() * 360 - 180).toFixed(6);
+  })
 
   document.getElementById('btn-ccl').addEventListener('click', (event) => {
     event.preventDefault()
@@ -332,6 +340,7 @@ function editPark() {
     const parkName = document.getElementById('park-name').value.trim()
     const parkAltitude = document.getElementById('park-latitude').value.trim()
     const parkLongitude = document.getElementById('park-longitude').value.trim()
+    const parkColor = document.getElementById('park-color').value.trim()
 
     if (parkName && parkAltitude && parkLongitude) {
       let parks = JSON.parse(localStorage.getItem('parks')) || [];
@@ -370,7 +379,7 @@ function editPark() {
             name: parkName,
             latitude: parkAltitude,
             longitude: parkLongitude,
-            color: park.color
+            color: parkColor
           };
         }
 
@@ -411,6 +420,13 @@ function addPark() {
     goback()
   })
 
+  document.getElementById('get-loc').addEventListener('click', (event) => {
+    event.preventDefault()
+
+    document.getElementById('park-latitude').value = (Math.random() * 180 - 90).toFixed(6);
+    document.getElementById('park-longitude').value = (Math.random() * 360 - 180).toFixed(6);
+  })
+
   document.getElementById('btn-add').addEventListener('click', (event) => {
     event.preventDefault()
 
@@ -419,7 +435,7 @@ function addPark() {
     const parkLongitude = document.getElementById('park-longitude').value.trim()
 
     if (parkName && parkAltitude && parkLongitude) {
-      const color = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+      const color = document.getElementById('park-color').value.trim()
 
       const park = {
         name: parkName,
@@ -861,7 +877,7 @@ function humidity() {
     ])
 
     const options = {
-      title: 'Humidade - Abril',
+      title: '',
       hAxis: { title: 'Dia' },
       vAxis: { title: 'Humidade m^2' },
       legend: 'none'
@@ -893,7 +909,7 @@ function drawChart() {
   ])
 
   const options = {
-    title: 'Humidade - Abril',
+    title: '',
     hAxis: { title: 'Dia' },
     vAxis: { title: 'Humidade m^2' },
     legend: 'none'
@@ -937,6 +953,7 @@ function reports() {
           <th>03/05/2025</th>
           <th>Ver Detalhes</th>
         `
+        tbody.innerHTML = ''
         tbody.appendChild(newRow)
       }
     })

@@ -67,7 +67,6 @@ input {
   border-radius: 6px;
   outline: none;
   box-shadow: rgba(225, 228, 232, 0.2) 0px 1px 0px 0px inset;
-
   height: 25px;
 }
 
@@ -209,7 +208,7 @@ input:focus {
   gap: 10px;
 }
 
-.list .controllers {
+.controllers {
   display: flex;
   flex-direction: row;
   gap: 10px;
@@ -264,6 +263,7 @@ input:focus {
 .tabs {
   display: flex;
   flex-direction: row;
+  gap: 10px;
 }
 
 .tabs>* {
@@ -271,25 +271,11 @@ input:focus {
 }
 
 .tab-button {
-  background-color: var(--four);
-  color: black;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.tab-button:hover {
-  background-color: var(--three);
-  color: white;
 }
 
 .tab-button.active {
-  background-color: var(--one);
+  background-color: var(--seven);
   color: white;
-  border-color: var(--one);
 }
 
 /* Filters (this is used in forms */
@@ -317,26 +303,26 @@ table {
 
 table th, 
 table td {
-  border: 1px solid #ddd;
+  border: 1px solid var(--seven);
   padding: 8px;
 }
 
 table th {
-  background-color: var(--three);
+  background-color: var(--six);
   color: white;
   font-weight: bold;
 }
 
 table tr:nth-child(even) {
-  background-color: var(--four);
+  background-color: var(--five);
 }
 
 table tr:nth-child(odd) {
-  background-color: var(--two);
+  background-color: var(--four);
 }
 
 table tr:hover {
-  background-color: var(--one);
+  background-color: var(--five);
   color: white;
 }
 
