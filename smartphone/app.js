@@ -757,10 +757,16 @@ function wateringSystem() {
 }
 
 function getAllWateringSys() {
+  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')).filter(w=> w.parkName === localStorage.getItem("selectedPark")) || [];
   const btnAdd = document.getElementById('addWatering_system');
   if (btnAdd) {
     btnAdd.onclick = function () {
-      loadContentIntoDiv('features/addWatering_system.html', '.main');
+      if(wateringSys.length === 0){
+        toast("É preciso adicionar um regador antes do sistema de rega.", "bad");
+      }
+      else{
+        loadContentIntoDiv('features/addWatering_system.html', '.main');
+      }
     };
   }
 
@@ -780,7 +786,7 @@ function getAllWateringSys() {
     };
   }
 
-  let wateringSys = JSON.parse(localStorage.getItem('wateringSys')).filter(w=> w.parkName === localStorage.getItem("selectedPark")) || [];
+  
   const listItemsWatering = document.querySelector('.system-list');
   if (!listItemsWatering) return;
   if (wateringSys.length === 0) {
