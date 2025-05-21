@@ -1053,6 +1053,10 @@ function meteorology() {
 //---------------------------------
 
 document.getElementById('btn-help').addEventListener('click', (e) => {
-  loadContentIntoDiv('features/help.html', '.main');
-  changeNavegation("Ajuda");
+  if (currentPage === 'features/help.html') {
+    goback();
+  } else {
+    loadContentIntoDiv('features/help.html', '.main');
+    changeNavegation("Ajuda");
+  }
 });
