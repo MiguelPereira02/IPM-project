@@ -221,8 +221,8 @@ function home() {
         <div class="item-decorator">
         <div class="uc" style="background-color:${park.color}"></div>
         <button class="btn" style="font-size: 100%">${displayName}</button>
-        <button class="btn-rem btn-cntrls remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
-        <button class="btn-edt btn-cntrls edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
+        <button class="btn-min btn-rem remPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-trash"></i></button>
+        <button class="btn-min btn-edt edtPark ${homeEdit ? '' : 'hidden'}" parkname="${park.name}"><i class="fa-solid fa-pencil"></i></button>  
         </div>
       </div>
       `;
@@ -254,8 +254,8 @@ function home() {
         <div class="modal-content">
           <p>Desejas remover o parque: ${parkName}</p>
           <div class="modal-buttons">
-            <button class="btn btn-rem" id="btn-yes">Yes</button>
-            <button class="btn" id="btn-no">No</button>
+            <button class="btn btn-rem" id="btn-yes" style="width: auto; height: auto">Sim</button>
+            <button class="btn" id="btn-no" style="width: auto; height: auto">Não</button>
           </div>
         </div>
         `

@@ -3,13 +3,20 @@
 /* ================================================== */
 
 :root {
-  --greenone: #537d5d;
-  --greentwo: #73946b;
-  --greenthree: #9ebc8a;
-  --sageone: #d2d0a0;
+  --one: #d8f3dc;
+  --two: #b7e4c7;
+  --three: #95d5b2;
+  --four: #74c69d;
+  --five: #52b788;
+  --six: #40916c;
+  --seven: #2d6a4f;
+  --eight: #1b4332;
+  --nine: #081c15;
 
-  --good: #44bb15;
-  --bad: #e53935;
+  --good: #0eff00;
+  --goodtwo: #1fc600;
+  --bad: #ff0000;
+  --badtwo: #e30202;
 }
 
 /* ================================================== */
@@ -22,6 +29,11 @@
   font-weight: 600;
   padding: 0;
   margin: 0;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--seven) var(--nine);
+
+  color: #FFFFFF;
 }
 
 html,
@@ -60,45 +72,52 @@ input {
 }
 
 input:focus {
-  border-color: #44bb15;
+  border-color: var(--seven);
   outline: none;
-  box-shadow: rgba(25, 182, 11, 0.3) 0px 0px 0px 3px;
+  box-shadow: var(--eight) 0px 0px 0px 3px;
+}
+
+.btn-min {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  flex: 0 0 auto;
+
+  font-size: 150%;
+
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-min:focus {
+  box-shadow: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .btn-min {
+    padding: .75rem 1.5rem;
+  }
 }
 
 .btn-min-add {
   width: 55px;
   height: 55px;
-  border-radius: 50%;
-  background-color: var(--sageone);
 }
 
 .btn-min-edit {
   width: 55px;
   height: 55px;
-  border-radius: 50%;
-}
-
-/* button */
-button {
-  background-color: #ffffff;
-  color: #000000;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-button:hover {
-  background-color: #f0f0f0;
-  color: #333333;
 }
 
 .btn {
-  background-color: #c1d1c5;
+  background-color: var(--eight);
   border: 1px solid transparent;
-  border-radius: .75rem;
+  border-radius: 0.50rem;
   box-sizing: border-box;
   color: #FFFFFF;
   cursor: pointer;
@@ -107,7 +126,7 @@ button:hover {
   font-size: 125%;
 
   line-height: 1.5rem;
-  padding: .75rem 1.2rem;
+  /* padding: .75rem 1.2rem; */
   text-align: center;
   text-decoration: none #6B7280 solid;
   text-decoration-thickness: auto;
@@ -118,10 +137,10 @@ button:hover {
   -webkit-user-select: none;
   touch-action: manipulation;
   width: auto;
-}
 
-.btn:hover {
-  background-color: #c5d4c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn:focus {
@@ -136,23 +155,32 @@ button:hover {
   }
 }
 
+.btn-rem,
+.btn-edt {
+  width: 55px;
+  height: auto;
+}
+
+.btn-rem {
+  background-color: var(--bad);
+  border-radius: 0.50rem;
+}
+
 .btn-ccl {
-  background-color: red;
+  background-color: var(--bad);
 }
 
 .btn-ccl:hover {
-  background-color: #ff2525;
+  background-color: var(--bad);
 }
 
 .btn-add {
-  background-color: green;
+  background-color: var(--good);
 }
 
 .btn-add:hover {
-  background-color: #19f124;
+  background-color: var(--good);
 }
-
-/* btns-cntrls */
 
 .btns-cntrls {
   margin-top: 30px;
@@ -166,6 +194,10 @@ button:hover {
 .btns-cntrls>* {
   flex-grow: 1;
 }
+
+#btn-no {
+  background-color: var(--seven);
+} 
 
 /* list */
 
@@ -227,18 +259,6 @@ button:hover {
   flex: 1;
 }
 
-.btn-rem {
-  background-color: red;
-}
-
-.btn-rem:hover {
-  background-color: #ff2525;
-}
-
-.btn-edt {
-  background-color: var(--sageone);
-}
-
 /* Tabs */
 
 .tabs {
@@ -251,7 +271,7 @@ button:hover {
 }
 
 .tab-button {
-  background-color: var(--sageone);
+  background-color: var(--four);
   color: black;
   border: 1px solid #ccc;
   border-radius: 5px;
@@ -262,14 +282,14 @@ button:hover {
 }
 
 .tab-button:hover {
-  background-color: var(--greenthree);
+  background-color: var(--three);
   color: white;
 }
 
 .tab-button.active {
-  background-color: var(--greenone);
+  background-color: var(--one);
   color: white;
-  border-color: var(--greenone);
+  border-color: var(--one);
 }
 
 /* Filters (this is used in forms */
@@ -302,21 +322,21 @@ table td {
 }
 
 table th {
-  background-color: var(--greenthree);
+  background-color: var(--three);
   color: white;
   font-weight: bold;
 }
 
 table tr:nth-child(even) {
-  background-color: var(--sageone);
+  background-color: var(--four);
 }
 
 table tr:nth-child(odd) {
-  background-color: var(--greentwo);
+  background-color: var(--two);
 }
 
 table tr:hover {
-  background-color: var(--greenone);
+  background-color: var(--one);
   color: white;
 }
 
@@ -327,7 +347,7 @@ h1 {
 }
 
 hr {
-  border: 1px solid var(--greenone);
+  border: 1px solid var(--eight);
 }
 
 /* Modal */
@@ -348,7 +368,7 @@ hr {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: white;
+  background: var(--eight);
   padding: 20px;
   border-radius: 8px;
   z-index: 1000;
@@ -401,8 +421,12 @@ hr {
 }
 
 .navegation {
-  background-color: var(--greenthree);
+  background-color: var(--nine);
   flex: 0.13;
+  border-bottom: 2px solid var(--eight);
+  border-top: none;
+  border-left: none;
+  border-right: none;
 }
 
 .navegation .nav-content {
@@ -415,10 +439,6 @@ hr {
   align-self: center;
   font-size: 30px;
   margin-left: 10px;
-} 
-
-.navegation #nav-back {
-  background-color: var(--sageone);
 }
 
 /* TODO: Se calhar fica melhor colocar margin top e margin bottom */
@@ -428,7 +448,7 @@ hr {
   flex-direction: column;
   flex: 1;
   overflow: hidden;
-  background-color: var(--greentwo);
+  background-color: var(--nine);
   padding: 10px;
 }
 
@@ -438,14 +458,19 @@ hr {
   flex-direction: column;
   flex: 1;
   overflow: hidden;
-  background-color: var(--greentwo);
+  background-color: var(--two);
 }
 
 /* Footer */
 
 .footer {
-  background-color: var(--greenone);
+  background-color: var(--nine);
   flex: 0.10;
+
+  border-top: 2px solid var(--eight);
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
 }
 
 .footer .actions {
@@ -453,17 +478,15 @@ hr {
   justify-content: center;
   align-content: center;
   height: 100%;
-  margin-top: 5px;
-  margin-bottom: 5px;
 }
 
 .footer .actions #btn-home {
-  background-color: var(--sageone);
+  /* background-color: var(--four);
   width: 70px;
   height: 70px;
   font-weight: bold;
   font-size: 150%;
-  border-radius: 50%;
+  border-radius: 50%; */
 }
 
 /* ================================================== */
@@ -509,16 +532,14 @@ hr {
 }
 
 .modal-buttons {
-  margin-top: 15px;
+  margin-top: 20px;
   display: flex;
-  justify-content: space-between;
+  flex-direction: row;
+  gap: 20px;
 }
 
-.modal-buttons button {
-  padding: 10px 20px;
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
+.modal-buttons>* {
+  flex: 1;
 }
 
 #confirm {
@@ -562,7 +583,7 @@ hr {
 /* ================================================== */
 
 #btn-daltonic-mode {
-  background-color: var(--sageone);
+  background-color: var(--four);
   width: 70px;
   height: 70px;
   font-weight: bold;
@@ -581,10 +602,10 @@ hr {
 }
 
 body.daltonic-mode {
-  --greenone: #00429d;
-  --greentwo: #73d055;
-  --greenthree: #f5c800; 
-  --sageone: #ff6f61; 
+  --one: #00429d;
+  --two: #73d055;
+  --three: #f5c800; 
+  --four: #ff6f61; 
   --text-color: #000000; /
 }
 
@@ -594,25 +615,25 @@ body.daltonic-mode {
 }
 
 body.daltonic-mode .navegation {
-  background-color: var(--greenthree);
+  background-color: var(--three);
 }
 
 body.daltonic-mode .footer {
-  background-color: var(--greenone);
+  background-color: var(--one);
 }
 
 body.daltonic-mode .footer .actions #btn-home {
-  background-color: var(--sageone);
+  background-color: var(--four);
   color: var(--text-color);
 }
 
 body.daltonic-mode .btn {
-  background-color: var(--greentwo);
+  background-color: var(--two);
   color: var(--text-color);
 }
 
 body.daltonic-mode .btn:hover {
-  background-color: var(--greenthree);
+  background-color: var(--three);
   color: var(--text-color);
 }
 
@@ -640,7 +661,7 @@ body.daltonic-mode .btn:hover {
 
 .dropdown-button {
   width: 100%;
-  background-color: var(--sageone);
+  background-color: var(--four);
   color: #000;
   padding: 12px 20px;
   font-size: 1rem;
@@ -652,7 +673,7 @@ body.daltonic-mode .btn:hover {
 
 .dropdown-button:hover,
 .dropdown-button:focus {
-  background-color: var(--greenthree);
+  background-color: var(--three);
   color: #fff;
   outline: none;
 }
@@ -678,7 +699,7 @@ body.daltonic-mode .btn:hover {
 }
 
 .dropdown-content div:hover {
-  background-color: var(--greenthree);
+  background-color: var(--three);
   color: #fff;
 }
 
