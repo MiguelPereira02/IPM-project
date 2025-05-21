@@ -496,13 +496,64 @@ function watering() {
   if (listItemsWatering) {
     let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
     listItemsWatering.innerHTML = waterings.map(water => `
-      <button class="btn btn-remove" id="${water.name}">
-        <h4>${water.name}</h4>
-      </button>
+      <button class="btn"> <h4>${water.name}</h4> </button>
+        <button class="btn-rem btn-cntrls remWatering hidden" id="${water.name}"><i class="fa-solid fa-trash"></i></button>
+        <button class="btn-edt btn-cntrls changeWatering hidden" id="${water.name}"><i class="fa-solid fa-pencil"></i></button>
     `).join('');
 
+  const edtWateringBtn = document.getElementById('edtWatering');
+    if (edtWateringBtn) {
+      edtWateringBtn.onclick = function () {
+        document.querySelectorAll('.btn-cntrls').forEach(div => {
+          div.classList.toggle('hidden');
+        });
+      }};
 
-    document.querySelectorAll('.btn-remove').forEach(btn => {
+      document.querySelectorAll('.changeWatering').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const regadorId = this.id;
+        modal.innerHTML = `
+          <div class="modal-content">
+            <p>Indique o novo nome do regador:</p>
+            <input type="text" id="watering-name" placeholder="Nome do regador" value="${regadorId}">
+            <div class="modal-buttons">
+              <button class="btn btn-change-watering" id="changeWatering">Confirmar</button>
+              <button class="btn btn-rem" id="btn-no">Cancelar</button>
+            </div>
+          </div>
+        `;
+        modal.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+        document.getElementById('changeWatering').addEventListener('click', function () {
+          const regadorNome = document.getElementById('watering-name').value.trim();
+          let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
+          if (waterings.some(w => w.name === regadorNome) && !(regadorNome === regadorId)) {
+            toast('Já existe um regador com esse nome!', "bad");
+            document.getElementById('watering-name').value = '';
+          } else if (regadorNome) { 
+            waterings.forEach(w => {
+              if (w.name === regadorId) {
+                w.name = regadorNome;
+              }
+            });
+            localStorage.setItem('waterings', JSON.stringify(waterings));
+            modal.classList.add('hidden');
+            overlay.classList.add('hidden');
+          } else {
+            toast('Por favor, insira um nome para o regador.', "bad");
+          }
+          watering();
+        });
+         document.getElementById('btn-no').addEventListener('click', function () {
+          modal.classList.add('hidden');
+          overlay.classList.add('hidden');
+        });
+      })}); 
+
+          
+
+
+    document.querySelectorAll('.remWatering').forEach(btn => {
       btn.addEventListener('click', function () {
         const regadorId = this.id;
         modal.innerHTML = `
@@ -524,6 +575,7 @@ function watering() {
           localStorage.setItem('waterings', JSON.stringify(waterings));
           modal.classList.add('hidden');
           overlay.classList.add('hidden');
+          toast("Regador removido com sucesso", "good")
           watering();
         });
 
@@ -536,7 +588,7 @@ function watering() {
     });
 
 
-    const btnAdd = document.querySelector('.btn-min-add');
+    const btnAdd = document.getElementById('addWatering');
     if (btnAdd) {
       btnAdd.onclick = function () {
         modal.innerHTML = `
@@ -558,7 +610,7 @@ function watering() {
           let waterings = JSON.parse(localStorage.getItem('waterings')) || [];
 
           if (waterings.some(w => w.name === regadorNome)) {
-            alert('Já existe um regador com esse nome!');
+            toast('Já existe um regador com esse nome!', "bad");
             document.getElementById('watering-name').value = '';
           } else if (regadorNome) {
             const watering = { name: regadorNome };
@@ -567,7 +619,7 @@ function watering() {
             modal.classList.add('hidden');
             overlay.classList.add('hidden');
           } else {
-            alert('Por favor, insira um nome para o regador.');
+            toast('Por favor, insira um nome para o regador.', "bad");
           }
           watering();
         });
