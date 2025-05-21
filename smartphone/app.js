@@ -974,7 +974,6 @@ function meteorology() {
     "Quinta-feira", "Sexta-feira", "Sábado"
   ];
 
-  // Dados genéricos para 7 dias (podes adaptar)
   const meteoData = [
     { dia: "Domingo", icon: "01d", descricao: "Céu limpo", temp: 22, precipitacao: 20, humidade: 60 },
     { dia: "Segunda-feira", icon: "02d", descricao: "Poucas nuvens", temp: 24, precipitacao: 10, humidade: 55 },
@@ -1036,17 +1035,24 @@ function meteorology() {
     `;
   }
 
-  // Mostra o clima do dia atual ao carregar
   mostrarClima(0);
 
-  // Evento para o botão de adicionar regador
   setTimeout(() => {
     const btnAddWatering = document.getElementById('btn-add-watering');
     if (btnAddWatering) {
       btnAddWatering.addEventListener('click', () => {
-        loadContentIntoDiv('features/watering.html', '.main');
-        changeNavegation("Regadores");
+        loadContentIntoDiv('features/watering_system.html', '.main');
+        changeNavegation(" Parque: "+localStorage.getItem("selectedPark"));
       });
     }
   }, 0);
 }
+
+//--------------------------------
+// Help
+//---------------------------------
+
+document.getElementById('btn-help').addEventListener('click', (e) => {
+  loadContentIntoDiv('features/help.html', '.main');
+  changeNavegation("Ajuda");
+});
