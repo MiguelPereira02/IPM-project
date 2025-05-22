@@ -173,11 +173,19 @@ input:focus {
   background-color: var(--bad);
 }
 
-.btn-add {
+.btn-add .confirm {
   background-color: var(--good);
 }
 
-.btn-add:hover {
+.btn-add:hover #confirm:hover {
+  background-color: var(--good);
+}
+ 
+#confirm {
+  background-color: var(--good);
+}
+
+#confirm:hover {
   background-color: var(--good);
 }
 
@@ -529,10 +537,6 @@ hr {
   flex: 1;
 }
 
-#confirm {
-  background-color: rgb(255, 255, 255);
-  color: rgb(0, 0, 0);
-}
 
 #cancel {
   background-color: rgb(255, 0, 0);
