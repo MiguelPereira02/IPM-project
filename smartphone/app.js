@@ -865,7 +865,9 @@ function wateringSystem() {
         toast("Sistema de rega adicionado com sucesso!", "good");
       }
       localStorage.setItem('wateringSys', JSON.stringify(wateringSys));
-      loadContentIntoDiv('features/watering_system.html', '.main');
+      
+      goback()
+      //loadContentIntoDiv('features/watering_system.html', '.main');
     };
   }
 }
