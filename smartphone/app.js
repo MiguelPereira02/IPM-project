@@ -328,11 +328,11 @@ function editPark() {
     document.getElementById('park-longitude').value = (Math.random() * 360 - 180).toFixed(6);
   })
 
-  document.getElementById('btn-ccl').addEventListener('click', (event) => {
-    event.preventDefault()
+  // document.getElementById('btn-ccl').addEventListener('click', (event) => {
+  //   event.preventDefault()
 
-    goback()
-  })
+  //   goback()
+  // })
 
   document.getElementById('btn-add').addEventListener('click', (event) => {
     event.preventDefault()
@@ -414,11 +414,11 @@ function editPark() {
 //---------------------------------
 
 function addPark() {
-  document.getElementById('btn-ccl').addEventListener('click', (event) => {
-    event.preventDefault()
+  // document.getElementById('btn-ccl').addEventListener('click', (event) => {
+  //   event.preventDefault()
 
-    goback()
-  })
+  //   goback()
+  // })
 
   document.getElementById('get-loc').addEventListener('click', (event) => {
     event.preventDefault()
@@ -445,6 +445,8 @@ function addPark() {
       }
 
       let parks = JSON.parse(localStorage.getItem('parks')) || []
+
+      
       
       if (park.latitude > 90) {
         toast("Latitude tem que ser menor que 90", "bad")
