@@ -1070,39 +1070,68 @@ function drawChart() {
 //---------------------------------
 
 function reports() {
-  const searchBtn = document.getElementById('btn-search')
+  // Dados simulados de relatórios
+  const reportsData = [
+    { date: '2025-05-03', details: 'Relatório 1' },
+    { date: '2025-05-05', details: 'Relatório 2' },
+    { date: '2025-05-10', details: 'Relatório 3' }
+  ];
+
+  const searchBtn = document.getElementById('btn-search');
 
   if (searchBtn) {
     searchBtn.addEventListener('click', function (event) {
-      event.preventDefault() // Previne o envio do formulário
+      event.preventDefault();
 
-      const fromDate = document.getElementById('fromDate').value
-      const toDate = document.getElementById('toDate').value
-      const fixedDate = new Date('2025-05-03') // Data fixa que não muda
+      const fromDate = document.getElementById('fromDate').value;
+      const toDate = document.getElementById('toDate').value;
 
       if (!fromDate || !toDate) {
-        return
+        return;
       }
 
-      const from = new Date(fromDate)
-      const to = new Date(toDate)
+      const from = new Date(fromDate);
+      const to = new Date(toDate);
 
-      // Verifica se a data fixa está dentro do intervalo
-      // if (fixedDate <= from || fixedDate >= to) {
-      //   return
-      // }
+      // Filtra os relatórios cujas datas estão dentro do intervalo selecionado
+      const filteredReports = reportsData.filter(report => {
+        const reportDate = new Date(report.date);
+        return reportDate >= from && reportDate <= to;
+      });
 
-      const tbody = document.querySelector('.reports-container tbody')
+      const tbody = document.querySelector('.reports-container tbody');
       if (tbody) {
-        const newRow = document.createElement('tr')
-        newRow.innerHTML = `
-          <th>03/05/2025</th>
-          <th>Ver Detalhes</th>
-        `
-        tbody.innerHTML = ''
-        tbody.appendChild(newRow)
+        tbody.innerHTML = '';
+        if (filteredReports.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = `<td colspan="2">Nenhum relatório encontrado.</td>`;
+          tbody.appendChild(emptyRow);
+        } else {
+          filteredReports.forEach(report => {
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+              <th>${new Date(report.date).toLocaleDateString()}</th>
+              <th>Ver Detalhes</th>
+            `;
+            tbody.appendChild(newRow);
+          });
+        }
       }
-    })
+    });
+  }
+
+  // Mostra todos os relatórios na tabela ao carregar a página
+  const tbody = document.querySelector('.reports-container tbody');
+  if (tbody) {
+    tbody.innerHTML = '';
+    reportsData.forEach(report => {
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <th>${new Date(report.date).toLocaleDateString()}</th>
+        <th>Ver Detalhes</th>
+      `;
+      tbody.appendChild(newRow);
+    });
   }
 }
 

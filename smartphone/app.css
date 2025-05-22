@@ -464,6 +464,7 @@ hr {
   justify-content: center;
   align-content: center;
   height: 100%;
+  gap: 50px;
 }
 
 .footer .actions #btn-home {
