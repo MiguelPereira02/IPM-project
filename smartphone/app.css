@@ -542,6 +542,44 @@ hr {
   display: none;
 }
 
+.watering-item-edit {
+  width: 180px ;
+  min-width: 0 ;
+  max-width: 200px ;
+  transition: width 0.2s;
+}
+.watering-item-edit .watering-details {
+  display: none ;
+}
+.watering-item-edit .watering-name-only {
+  display: block ;
+}
+.watering-item {
+  text-align: center;
+  justify-content: center;
+}
+
+.watering-sys-item-edit {
+  width: 180px ;
+  min-width: 0 ;
+  max-width: 200px ;
+  transition: width 0.2s;
+}
+.watering-sys-item-edit .watering-sys-details {
+  display: none ;
+}
+.watering-sys-item-edit .watering-sys-name-only {
+  display: block ;
+}
+.watering-sys-item {
+  text-align: center;
+  justify-content: center;
+}
+
+.watering-item {
+  cursor: default;
+}
+
 /* ================================================== */
 /* Reports
 /* ================================================== */
@@ -562,65 +600,6 @@ hr {
   flex-direction: column;
   height: 100%;
   gap: 10px;
-}
-
-/* ================================================== */
-/* Daltonic Mode
-/* ================================================== */
-
-#btn-daltonic-mode {
-  background-color: var(--four);
-  width: 70px;
-  height: 70px;
-  font-weight: bold;
-  font-size: 150%;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  margin-left: 15px; /* igual ao espaçamento do btn-home se necessário */
-}
-
-#btn-daltonic-mode i {
-  font-size: 2rem; /* igual ao ícone do btn-home */
-  color: #000;
-}
-
-body.daltonic-mode {
-  --one: #00429d;
-  --two: #73d055;
-  --three: #f5c800; 
-  --four: #ff6f61; 
-  --text-color: #000000; /
-}
-
-body.daltonic-mode {
-  background-color: var(--background-color);
-  color: var(--text-color);
-}
-
-body.daltonic-mode .navegation {
-  background-color: var(--three);
-}
-
-body.daltonic-mode .footer {
-  background-color: var(--one);
-}
-
-body.daltonic-mode .footer .actions #btn-home {
-  background-color: var(--four);
-  color: var(--text-color);
-}
-
-body.daltonic-mode .btn {
-  background-color: var(--two);
-  color: var(--text-color);
-}
-
-body.daltonic-mode .btn:hover {
-  background-color: var(--three);
-  color: var(--text-color);
 }
 
 /* ================================================== */
