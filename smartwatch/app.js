@@ -41,6 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.classList.contains('switch')) {
       const currentState = e.target.getAttribute('data-state');
       const newState = currentState === 'desligado' ? 'ligado' : 'desligado';
+      if( newState === 'ligado' ) {
+        e.target.style.backgroundColor = '#1fc600';
+      }
+      else {
+        e.target.style.backgroundColor = '#e30202';
+      }
       e.target.setAttribute('data-state', newState);
       e.target.textContent = `${e.target.textContent.split(':')[0]}: ${newState.toUpperCase()}`
     }
