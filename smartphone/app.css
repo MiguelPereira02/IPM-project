@@ -13,7 +13,7 @@
   --eight: #1b4332;
   --nine: #081c15;
 
-  --good: #0eff00;
+  --good: #09bb00;
   --goodtwo: #1fc600;
   --bad: #ff0000;
   --badtwo: #e30202;
@@ -182,6 +182,10 @@ input:focus {
 }
  
 #confirm {
+  background-color: var(--good);
+}
+
+#btn-add {
   background-color: var(--good);
 }
 
